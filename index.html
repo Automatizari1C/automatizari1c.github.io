@@ -251,12 +251,13 @@ f.addEventListener('submit',async e=>{e.preventDefault();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){em.classList.add('bad');st.textContent=t('mail');return}
  if(f._honey.value)return;
  const btn=f.querySelector('button');btn.disabled=true;st.textContent=t('send');
- try{const r=await fetch('https://formsubmit.co/ajax/automatizari1cmd@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({Nume:f.nume.value.trim(),email:em.value.trim(),Mesaj:ms.value.trim(),Limba:ru()?'RU':'RO',_subject:'Mesaj nou de pe site — Automatizări 1C',_replyto:em.value.trim(),_template:'table',_captcha:'false'})});
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:'354663d2-324e-46b1-b1c2-480ac1022d91',subject:'Mesaj nou de pe site — Automatizări 1C',from_name:'Site Automatizări 1C',name:f.nume.value.trim()||'(fără nume)',email:em.value.trim(),message:ms.value.trim(),limba:ru()?'RU':'RO',botcheck:''})});
   const j=await r.json().catch(()=>({}));
-  if(r.ok&&String(j.success)!=='false'){f.reset();st.textContent=t('ok')}else throw 0}
+  if(r.ok&&j.success){f.reset();st.textContent=t('ok')}else throw 0}
  catch(_){st.textContent=t('err')}
- btn.disabled=false});
+ clearTimeout(to);btn.disabled=false});
 
 }
 </script>
