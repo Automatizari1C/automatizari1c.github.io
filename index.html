@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatizări 1C Moldova</title>
+<meta name="claude:search" content="Pagină de prezentare pentru un programator 1C din Moldova care automatizează importul extraselor bancare, al facturilor din e-Factura și actualizarea rapoartelor în 1C Contabilitate. Are o secțiune cu servicii, pașii colaborării, întrebări frecvente și contacte, în română și rusă. Arată ca un site de servicii pentru contabili, cu un exemplu vizual de extras importat.">
+<meta name="description" content="Programator 1C în Moldova: import automat al extraselor bancare și de card, facturi e-Factura, rapoarte la formularele noi (IALS18 → IALS21). Preț fix, plata după ce funcționează.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#4a5560,#a9b6bf);--red:#e3120b;--sl:light-dark(#2e6f8e,#7fb6cf);--pn:light-dark(#e3ecf0,#18262e);--ln:light-dark(#d4dde2,#2a3a43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}
+a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+section{padding:64px 0;border-top:1px solid var(--ln)}
+[data-ru]{display:none}html.ru [data-ro]{display:none}html.ru [data-ru]{display:revert}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--ln)}
+.top{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.tab{background:var(--red);color:#fff;font:700 15px/1 Inter,sans-serif;padding:8px 10px;border-radius:3px}
+.top b{font-family:"Source Serif 4",serif;font-size:20px}
+.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mut)}
+.lang{display:flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);font:600 14px Inter;min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header><div class="w top">
+<span class="tab">1C</span><b>Automatizări 1C Moldova</b>
+<nav><a href="#servicii"><span data-ro>Servicii</span><span data-ru>Услуги</span></a><a href="#cum"><span data-ro>Cum lucrăm</span><span data-ru>Как работаем</span></a><a href="#intrebari"><span data-ro>Întrebări</span><span data-ru>Вопросы</span></a><a href="#contact"><span data-ro>Contact</span><span data-ru>Контакты</span></a></nav>
+<div class="lang"><button id="bro" aria-pressed="true">RO</button><button id="bru" aria-pressed="false">RU</button></div>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:56px 20px 64px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{font-size:18px;color:var(--mut);max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
+.note{font-size:14px;color:var(--mut)}
+.demo{background:var(--pn);border-radius:10px;padding:20px;font-size:14px}
+.demo .f{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px dashed var(--sl);border-radius:6px;padding:12px;margin-bottom:12px}
+.demo .f i{font-style:normal;background:var(--sl);color:#fff;font-weight:600;border-radius:4px;padding:4px 8px;font-size:12px}
+.demo .ar{text-align:center;color:var(--red);font-weight:700;margin:6px 0}
+.demo table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:6px;overflow:hidden}
+.demo th,.demo td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--ln)}
+.demo th{font-size:12px;color:var(--mut);font-weight:600}
+.demo td:last-child,.demo th:last-child{text-align:right}
+.ok{color:#1f7a3d;font-weight:600}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<div class="w hero">
+<div>
+<h1><span data-ro>Extrasele și facturile intră în 1C singure.</span><span data-ru>Выписки и счета попадают в 1С сами.</span></h1>
+<p><span data-ro>Programator 1C pentru contabili și firme din Moldova. Automatizez în 1C: Contabilitate pentru Moldova tot ce introduceți manual: extrase bancare și de card, facturi din e-Factura, importuri din Excel, rapoarte la formularele noi.</span><span data-ru>Программист 1С для бухгалтеров и компаний Молдовы. Автоматизирую в 1С: Бухгалтерия для Молдовы всё, что вы вводите вручную: банковские и карточные выписки, счета e-Factura, загрузки из Excel, отчёты по новым формам.</span></p>
+<div class="cta"><a class="btn p" href="https://wa.me/37379965666">📞 +373 799 65 666</a><a class="btn" href="https://www.facebook.com/Automatizari1C/"><span data-ro>Scrieți pe Facebook</span><span data-ru>Написать в Facebook</span></a></div>
+<div class="note"><span data-ro>Viber / WhatsApp / Telegram · automatizari1cmd@gmail.com · Preț fix, plata după ce vedeți că funcționează.</span><span data-ru>Viber / WhatsApp / Telegram · automatizari1cmd@gmail.com · Фиксированная цена, оплата после того, как всё заработает.</span></div>
+</div>
+<div class="demo" aria-label="Exemplu de import">
+<div class="f"><i>XML</i><span><span data-ro>extras_banca_decembrie.xml — 214 operațiuni</span><span data-ru>выписка_банк_декабрь.xml — 214 операций</span></span></div>
+<div class="ar">↓ <span data-ro>un buton în 1C</span><span data-ru>одна кнопка в 1С</span> ↓</div>
+<table><thead><tr><th><span data-ro>Contragent (după IDNO)</span><span data-ru>Контрагент (по IDNO)</span></th><th><span data-ro>Document</span><span data-ru>Документ</span></th><th><span data-ro>Sumă, lei</span><span data-ru>Сумма, лей</span></th></tr></thead>
+<tbody><tr><td>Agro-Trans SRL</td><td><span data-ro>Încasare</span><span data-ru>Поступление</span></td><td>18 400,00</td></tr>
+<tr><td>Lumina Market SRL</td><td><span data-ro>Plată</span><span data-ru>Платёж</span></td><td>−6 250,50</td></tr>
+<tr><td><span data-ro>Comision bancar</span><span data-ru>Комиссия банка</span></td><td><span data-ro>Cheltuieli</span><span data-ru>Расходы</span></td><td>−35,00</td></tr></tbody></table>
+<p class="ok" style="margin:12px 0 0">✓ <span data-ro>214 din 214 documente create · 0 dubluri</span><span data-ru>214 из 214 документов создано · 0 дублей</span></p>
+<p class="note" style="margin:4px 0 0"><span data-ro>Exemplu ilustrativ, date inventate.</span><span data-ru>Пример для иллюстрации, данные вымышленные.</span></p>
+</div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--ln);border:1px solid var(--ln);margin-top:24px}
+.grid div{background:var(--bg);padding:24px}
+.grid h3{font-size:22px}.grid p{margin:0;color:var(--mut)}
+</style>
+<section id="servicii"><div class="w">
+<h2><span data-ro>Ce automatizez</span><span data-ru>Что автоматизирую</span></h2>
+<div class="grid">
+<div><h3><span data-ro>Extrase bancare</span><span data-ru>Банковские выписки</span></h3><p><span data-ro>Pentru orice bancă din Moldova. Contragentul se găsește după IDNO, comisioanele merg pe cheltuieli.</span><span data-ru>Для любого банка Молдовы. Контрагент — по IDNO, комиссии — в расходы.</span></p></div>
+<div><h3><span data-ro>Extrase de card</span><span data-ru>Карточные выписки</span></h3><p><span data-ro>O lună întreagă dintr-un fișier, câte un extras pe zi: plăți, comisioane, numerar.</span><span data-ru>Целый месяц из одного файла, по выписке на день: платежи, комиссии, наличные.</span></p></div>
+<div><h3>e-Factura</h3><p><span data-ro>Facturile emise și primite intră cu data lor, fără dubluri, cu TVA determinat automat.</span><span data-ru>Выставленные и полученные счета — со своей датой, без дублей, с автоматическим НДС.</span></p></div>
+<div><h3><span data-ro>Rapoarte noi</span><span data-ru>Новые отчёты</span></h3><p><span data-ro>Actualizarea rapoartelor la ultimele formulare, de exemplu IALS18 → IALS21.</span><span data-ru>Перенос отчётов на последние формы, например IALS18 → IALS21.</span></p></div>
+<div><h3><span data-ro>Importuri din Excel</span><span data-ru>Загрузка из Excel</span></h3><p><span data-ro>Primiți un Excel într-un format oarecare? Îmi arătați cum îl introduceți acum și fac importul.</span><span data-ru>Получаете Excel в произвольном формате? Покажите, как вводите сейчас, — сделаю загрузку.</span></p></div>
+<div><h3><span data-ro>Orice operație repetitivă</span><span data-ru>Любая рутина</span></h3><p><span data-ro>Dacă se repetă lunar și aveți un exemplu, aproape sigur se poate automatiza.</span><span data-ru>Если повторяется каждый месяц и есть пример — почти наверняка можно автоматизировать.</span></p></div>
+</div></div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;background:var(--pn);border-radius:8px;padding:16px}
+.steps li b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sl);color:#fff;font-size:18px}
+.steps p{margin:0}.steps strong{display:block}
+</style>
+<section id="cum"><div class="w">
+<h2><span data-ro>Cum lucrăm</span><span data-ru>Как мы работаем</span></h2>
+<ol class="steps">
+<li><b>1</b><p><strong><span data-ro>Îmi spuneți ce faceți manual</span><span data-ru>Рассказываете, что делаете вручную</span></strong><span data-ro>Plus un fișier-exemplu: extras, XML din e-Factura sau Excel.</span><span data-ru>Плюс файл-пример: выписка, XML из e-Factura или Excel.</span></p></li>
+<li><b>2</b><p><strong><span data-ro>Analiză gratuită și preț fix</span><span data-ru>Бесплатный анализ и фиксированная цена</span></strong><span data-ro>Vă spun sincer dacă se poate și cât costă, înainte de orice lucru.</span><span data-ru>Честно скажу, можно ли и сколько стоит, до начала работы.</span></p></li>
+<li><b>3</b><p><strong><span data-ro>Lucrez pe o copie a bazei</span><span data-ru>Работаю на копии базы</span></strong><span data-ro>Prelucrări externe, fără să stric actualizările programului.</span><span data-ru>Внешние обработки, без вреда обновлениям программы.</span></p></li>
+<li><b>4</b><p><strong><span data-ro>Plătiți după ce vedeți că funcționează</span><span data-ru>Оплата после того, как всё заработало</span></strong><span data-ro>Pe datele dumneavoastră, nu pe un exemplu de prezentare.</span><span data-ru>На ваших данных, а не на демонстрационном примере.</span></p></li>
+</ol></div></section>
+
+<style>
+details{border-bottom:1px solid var(--ln);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{color:var(--mut);margin:10px 0 0;max-width:70ch}
+</style>
+<section id="intrebari"><div class="w">
+<h2><span data-ro>Întrebări frecvente</span><span data-ru>Частые вопросы</span></h2>
+<details><summary><span data-ro>Cât costă?</span><span data-ru>Сколько стоит?</span></summary><p><span data-ro>Depinde de ce anume trebuie automatizat. Prețul fix îl stabilim după ce văd fișierul-exemplu, iar analiza e gratuită.</span><span data-ru>Зависит от задачи. Фиксированную цену назову, когда увижу файл-пример; анализ бесплатный.</span></p></details>
+<details><summary><span data-ro>Lucrați la distanță?</span><span data-ru>Работаете удалённо?</span></summary><p><span data-ro>Da, prin conectare la distanță, cu backup înainte de orice modificare.</span><span data-ru>Да, через удалённое подключение, с резервной копией перед любыми изменениями.</span></p></details>
+<details><summary><span data-ro>Merge pentru mai multe firme?</span><span data-ru>Подойдёт для нескольких фирм?</span></summary><p><span data-ro>Da. Dacă țineți contabilitatea la mai multe firme, aceeași soluție se instalează la fiecare.</span><span data-ru>Да. Если вы ведёте несколько фирм, одно решение устанавливается в каждую базу.</span></p></details>
+<details><summary><span data-ro>Ce se întâmplă la actualizarea 1C?</span><span data-ru>Что будет при обновлении 1С?</span></summary><p><span data-ro>Folosesc prelucrări externe, care nu modifică configurația, deci actualizările merg ca de obicei.</span><span data-ru>Я использую внешние обработки, которые не меняют конфигурацию, поэтому обновления проходят как обычно.</span></p></details>
+</div></section>
+
+<style>
+#contact{background:var(--ink);color:var(--bg);border:0}
+#contact .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+#contact a{color:var(--bg)}#contact .btn{border-color:var(--bg)}
+.cl{list-style:none;padding:0;margin:0;font-size:18px;display:grid;gap:10px}
+footer{padding:20px 0;font-size:13px;color:var(--mut)}
+@media(max-width:760px){#contact .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact"><div class="w">
+<div><h2><span data-ro>Scrieți-mi ce faceți manual</span><span data-ru>Напишите, что делаете вручную</span></h2><p><span data-ro>Răspund în aceeași zi. Dacă aveți un fișier-exemplu, trimiteți-l direct.</span><span data-ru>Отвечаю в тот же день. Если есть файл-пример — присылайте сразу.</span></p></div>
+<ul class="cl">
+<li>📞 <a href="https://wa.me/37379965666">+373 799 65 666</a> (Viber / WhatsApp / Telegram)</li>
+<li>📩 <a href="mailto:automatizari1cmd@gmail.com">automatizari1cmd@gmail.com</a></li>
+<li>👍 <a href="https://www.facebook.com/Automatizari1C/">facebook.com/Automatizari1C</a></li>
+</ul></div></section>
+<footer><div class="w">© 2026 Automatizări 1C Moldova · Chișinău</div></footer>
+
+<script>
+{
+const h=document.documentElement,ro=document.getElementById('bro'),ru=document.getElementById('bru');
+const set=l=>{h.classList.toggle('ru',l==='ru');h.lang=l;ro.setAttribute('aria-pressed',l==='ro');ru.setAttribute('aria-pressed',l==='ru');try{localStorage.setItem('lang',l)}catch(e){}};
+ro.onclick=()=>set('ro');ru.onclick=()=>set('ru');
+let s=null;try{s=localStorage.getItem('lang')}catch(e){}
+set(s||((navigator.language||'').startsWith('ru')?'ru':'ro'));
+}
+</script>
+</body>
+</html>
