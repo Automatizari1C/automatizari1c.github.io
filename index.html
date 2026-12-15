@@ -47,7 +47,7 @@ header{border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10;backgr
 </style>
 <header><div class="w top">
 <span class="tab">1C</span><b>Automatizări 1C Moldova</b>
-<nav><a href="#servicii"><span data-ro>Servicii</span><span data-ru>Услуги</span></a><a href="#cum"><span data-ro>Cum lucrăm</span><span data-ru>Как работаем</span></a><a href="#intrebari"><span data-ro>Întrebări</span><span data-ru>Вопросы</span></a><a href="#calcul"><span data-ro>Calcul</span><span data-ru>Расчёт</span></a><a href="#contact"><span data-ro>Contact</span><span data-ru>Контакты</span></a></nav>
+<nav><a href="#servicii"><span data-ro>Servicii</span><span data-ru>Услуги</span></a><a href="#cum"><span data-ro>Cum lucrăm</span><span data-ru>Как работаем</span></a><a href="#intrebari"><span data-ro>Întrebări</span><span data-ru>Вопросы</span></a><a href="#calcul"><span data-ro>Cât costă manualul</span><span data-ru>Цена ручного ввода</span></a><a href="#contact"><span data-ro>Contact</span><span data-ru>Контакты</span></a></nav>
 <div class="lang"><button id="bro" aria-pressed="true">RO</button><button id="bru" aria-pressed="false">RU</button></div>
 </div></header>
 
@@ -58,23 +58,39 @@ header{border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10;backgr
 .hero p{font-size:18px;color:var(--mut);max-width:34em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
 .note{font-size:14px;color:var(--mut)}
-.demo{background:var(--pn);border-radius:10px;padding:20px;font-size:14px}
-.demo .f{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px dashed var(--sl);border-radius:6px;padding:12px;margin-bottom:12px}
-.demo .f i{font-style:normal;background:var(--sl);color:#fff;font-weight:600;border-radius:4px;padding:4px 8px;font-size:12px}
-.demo .ar{text-align:center;color:var(--red);font-weight:700;margin:6px 0}
-.demo table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:6px;overflow:hidden}
-.demo th,.demo td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--ln)}
-.demo th{font-size:12px;color:var(--mut);font-weight:600}
-.demo td:last-child,.demo th:last-child{text-align:right}
-.ok{color:light-dark(#1f7a3d,#6fd394);font-weight:600}
-.demo{position:relative;box-shadow:0 20px 50px -24px rgba(46,111,142,.45)}
-.bar{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin:10px 0 12px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sl),var(--red));transition:width .25s linear}
-.demo tbody tr{opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .4s}.demo tbody tr.on{opacity:1;transform:none}
-.demo .run{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.demo .rp{border:1px solid var(--sl);background:none;color:var(--sl);font:600 13px Inter;border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer}
-.cnt{font-variant-numeric:tabular-nums}
+.scr{position:relative;padding-top:8px}
+.win{background:light-dark(#fbfbf7,#16232a);border:1px solid var(--ln);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(46,111,142,.55);font-size:13px;transition:box-shadow .3s,transform .3s}
+.win.hot{box-shadow:0 0 0 3px #1d8a4e,0 24px 60px -28px rgba(29,138,78,.6);transform:scale(1.01)}
+.wt{display:flex;align-items:center;gap:6px;background:light-dark(#f2e9a6,#3b3a22);padding:8px 12px;font-weight:600;font-size:12px;color:light-dark(#4a4320,#e9e2b0)}
+.wt i{width:10px;height:10px;border-radius:50%;background:light-dark(#d8cc78,#6b6838)}.wt span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--ln)}
+.tb .b1,.tb .b2{border:1px solid var(--ln);border-radius:4px;padding:4px 8px;font-size:12px;background:var(--bg);white-space:nowrap}
+.tb .b2{border-color:#e0b100;background:light-dark(#fff6c9,#3a3415);font-weight:600;transition:transform .2s}
+.tb .b2.press{transform:scale(.94)}
+.cntw{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);font-size:12px;white-space:nowrap}.cntw b{color:var(--ink)}
+.th,.r{display:grid;grid-template-columns:64px minmax(0,1.6fr) minmax(0,1fr) 92px;gap:8px;padding:7px 10px;align-items:center}
+.th{background:light-dark(#eef2f4,#1b2b33);font-size:11px;color:var(--mut);font-weight:600}
+.th span:last-child,.r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rows{position:relative;height:236px;overflow:hidden}
+.r{border-bottom:1px solid var(--ln);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s,background 1.2s}
+.r.on{opacity:1;transform:none}.r.new{background:light-dark(#e7f6ec,#163a26)}
+.r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .m{color:var(--red)}
+.empty,.drop{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--mut);transition:opacity .3s}
+.drop{opacity:0;border:2px dashed #1d8a4e;margin:8px;border-radius:8px;color:#1d8a4e;font-weight:600;background:light-dark(#f0faf3,#12301f)}
+.scr.over .drop{opacity:1}.scr.over .empty,.scr.done .empty,.scr.load .empty{opacity:0}
+.xl{position:absolute;z-index:3;top:-6px;right:6px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px 8px 8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);font-size:12px;font-weight:600;transform:translate(0,-34px) rotate(6deg);opacity:0;pointer-events:none}
+.xl b{display:grid;place-items:center;width:28px;height:32px;border-radius:4px;background:#1d6f42;color:#fff;font:700 15px Inter}
+.xl.in1{opacity:1;transform:translate(0,0) rotate(-4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.xl.in2{opacity:1;transform:translate(-150px,170px) rotate(0) scale(.95);transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.xl.in3{opacity:0;transform:translate(-150px,190px) scale(.6);transition:transform .35s,opacity .35s}
+.bar{height:4px;background:var(--ln)}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d8a4e,var(--sl))}
+.run{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;min-height:36px}
+.ok{margin:0;color:light-dark(#1f7a3d,#6fd394);font-weight:600;opacity:0;transition:opacity .4s}.scr.done .ok{opacity:1}
+.rp{border:1px solid var(--sl);background:none;color:var(--sl);font:600 13px Inter;border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer}
+.scr .note{font-size:12px;margin:6px 0 0}
 .hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--red) 28%,transparent) 0)}
-@media(max-width:480px){.demo{padding:14px;font-size:13px}.demo th,.demo td{padding:7px 6px}.demo .doc{display:none}.hero p{font-size:16.5px}.cta .btn{flex:1 1 100%;justify-content:center}.demo .note{font-size:12px}}
+@media(max-width:480px){.th,.r{grid-template-columns:54px minmax(0,1fr) 80px;font-size:12px}.doc{display:none}.xl{right:0}.xl.in2{transform:translate(-90px,160px)}.xl.in3{transform:translate(-90px,180px) scale(.6)}.hero p{font-size:16.5px}.cta .btn{flex:1 1 100%;justify-content:center}}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
 <div class="w hero">
@@ -84,17 +100,21 @@ header{border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10;backgr
 <div class="cta"><a class="btn p" href="#contact"><span data-ro>✉️ Scrieți un mesaj</span><span data-ru>✉️ Написать сообщение</span></a><a class="btn" href="https://www.facebook.com/Automatizari1C/"><span data-ro>Scrieți pe Facebook</span><span data-ru>Написать в Facebook</span></a></div>
 <div class="note"><span data-ro>automatizari1cmd@gmail.com · Preț fix, plata după ce vedeți că funcționează.</span><span data-ru>automatizari1cmd@gmail.com · Фиксированная цена, оплата после того, как всё заработает.</span></div>
 </div>
-<div class="demo" aria-label="Exemplu de import">
-<div class="f"><i>XML</i><span><span data-ro>extras_banca_decembrie.xml — 214 operațiuni</span><span data-ru>выписка_банк_декабрь.xml — 214 операций</span></span></div>
-<div class="ar">↓ <span data-ro>un buton în 1C</span><span data-ru>одна кнопка в 1С</span> ↓</div>
+<div class="scr" id="scr" aria-label="Exemplu de import">
+<div class="xl" id="xl"><b>X</b><span>extras_decembrie.xlsx</span></div>
+<div class="win">
+<div class="wt"><i></i><i></i><i></i><span><span data-ro>1C:Contabilitate — Extrase bancare</span><span data-ru>1С:Бухгалтерия — Банковские выписки</span></span></div>
+<div class="tb"><span class="b1"><span data-ro>+ Creează</span><span data-ru>+ Создать</span></span><span class="b2" id="imp"><span data-ro>⤓ Import extras</span><span data-ru>⤓ Загрузить выписку</span></span><span class="cntw"><b class="cnt">0</b> / 214</span></div>
+<div class="tbl">
+<div class="th"><span><span data-ro>Data</span><span data-ru>Дата</span></span><span><span data-ro>Contragent</span><span data-ru>Контрагент</span></span><span class="doc"><span data-ro>Operațiune</span><span data-ru>Операция</span></span><span><span data-ro>Sumă</span><span data-ru>Сумма</span></span></div>
+<div class="rows" id="rows">
+<p class="empty" id="empty"><span data-ro>Nu sunt înregistrări</span><span data-ru>Нет записей</span></p>
+<p class="drop" id="drop"><span data-ro>Eliberați fișierul pentru import</span><span data-ru>Отпустите файл для загрузки</span></p>
+</div></div>
 <div class="bar"><span id="pb"></span></div>
-<table><thead><tr><th><span data-ro>Contragent (după IDNO)</span><span data-ru>Контрагент (по IDNO)</span></th><th class=doc><span data-ro>Document</span><span data-ru>Документ</span></th><th><span data-ro>Sumă, lei</span><span data-ru>Сумма, лей</span></th></tr></thead>
-<tbody><tr><td>Client A SRL</td><td class=doc><span data-ro>Încasare</span><span data-ru>Поступление</span></td><td>18 400,00</td></tr>
-<tr><td>Furnizor B SRL</td><td class=doc><span data-ro>Plată</span><span data-ru>Платёж</span></td><td>−6 250,50</td></tr>
-<tr><td><span data-ro>Comision bancar</span><span data-ru>Комиссия банка</span></td><td class=doc><span data-ro>Cheltuieli</span><span data-ru>Расходы</span></td><td>−35,00</td></tr><tr><td>Client C SRL</td><td class=doc><span data-ro>Încasare</span><span data-ru>Поступление</span></td><td>9 120,00</td></tr>
-<tr><td><span data-ro>Salarii decembrie</span><span data-ru>Зарплата декабрь</span></td><td class=doc><span data-ro>Plată</span><span data-ru>Платёж</span></td><td>−42 600,00</td></tr></tbody></table>
-<div class="run" style="margin-top:12px"><p class="ok" style="margin:0">✓ <b class="cnt">0</b> <span data-ro>din 214 documente create · 0 dubluri</span><span data-ru>из 214 документов создано · 0 дублей</span></p><button class="rp" id="rp" type="button"><span data-ro>↻ Încă o dată</span><span data-ru>↻ Ещё раз</span></button></div>
-<p class="note" style="margin:4px 0 0"><span data-ro>Exemplu ilustrativ, date inventate.</span><span data-ru>Пример для иллюстрации, данные вымышленные.</span></p>
+</div>
+<div class="run"><p class="ok"><span class="okt">✓ <span data-ro>214 documente create · 0 dubluri · 4 secunde</span><span data-ru>214 документов создано · 0 дублей · 4 секунды</span></span></p><button class="rp" id="rp" type="button"><span data-ro>↻ Încă o dată</span><span data-ru>↻ Ещё раз</span></button></div>
+<p class="note"><span data-ro>Exemplu ilustrativ, date inventate.</span><span data-ru>Пример для иллюстрации, данные вымышленные.</span></p>
 </div>
 </div>
 
@@ -117,32 +137,35 @@ header{border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10;backgr
 
 
 <style>
-.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:var(--pn);border-radius:12px;padding:28px;margin-top:20px}
-.calc label{display:block;font-weight:600;margin:4px 0 8px}
-.calc .v{float:right;font-variant-numeric:tabular-nums;color:var(--sl)}
-.calc input[type=range]{width:100%;accent-color:var(--red);height:32px;margin:0 0 14px}
-.res{background:var(--bg);border-radius:10px;padding:22px;display:grid;gap:4px;align-content:center}
-.big{font:700 clamp(44px,8vw,64px)/1 "Source Serif 4",serif;color:var(--red);font-variant-numeric:tabular-nums}
-.res p{margin:0;color:var(--mut)}
-@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px}}
+.pie{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;margin-top:24px}
+.pie svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
+.pie circle{fill:none;stroke-width:22;transition:stroke-dasharray 1.4s cubic-bezier(.3,.7,.2,1)}
+.pw{position:relative}.pc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pc b{font:700 clamp(30px,6vw,40px)/1 "Source Serif 4",serif;color:var(--red);font-variant-numeric:tabular-nums}
+.pc>span{font-size:13px;color:var(--mut);margin-top:4px}
+.lg{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
+.lg li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:baseline;font-size:16px}
+.lg i{width:14px;height:14px;border-radius:3px;align-self:center}
+.lg em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.sum{background:var(--pn);border-radius:10px;padding:16px 18px;margin:0 0 16px;font-size:17px}
+.sum b{color:var(--red)}
+@media(max-width:760px){.pie{grid-template-columns:minmax(0,1fr);gap:20px}.pw{max-width:260px;margin:0 auto;width:100%}}
 </style>
 <section id="calcul"><div class="w rv">
-<h2><span data-ro>Cât timp pierdeți pe introducere manuală?</span><span data-ru>Сколько времени уходит на ручной ввод?</span></h2>
-<p style="color:var(--mut);margin:0"><span data-ro>Mișcați cursoarele, calculul se face pe loc.</span><span data-ru>Двигайте ползунки, расчёт сразу.</span></p>
-<div class="calc">
+<h2><span data-ro>Pe ce plătiți, de fapt, operatorul 1C?</span><span data-ru>За что вы на самом деле платите оператору 1С?</span></h2>
+<p style="color:var(--mut);margin:0;max-width:60ch"><span data-ro>Un exemplu de lună obișnuită: operator cu salariul de 12 000 lei, 160 de ore de lucru.</span><span data-ru>Пример обычного месяца: оператор с зарплатой 12 000 лей, 160 рабочих часов.</span></p>
+<div class="pie" id="pie">
+<div class="pw"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" stroke="var(--ln)"/><circle class="sg" data-v="40" cx="100" cy="100" r="80" stroke="var(--red)" stroke-dasharray="0 503"/><circle class="sg" data-v="35" data-o="40" cx="100" cy="100" r="80" stroke="var(--sl)" stroke-dasharray="0 503"/><circle class="sg" data-v="25" data-o="75" cx="100" cy="100" r="80" stroke="light-dark(#b9c6cd,#4b5d66)" stroke-dasharray="0 503"/></svg>
+<div class="pc"><b><span id="pv">0</span> lei</b><span><span data-ro>pe lună doar pe tastat</span><span data-ru>в месяц только на ввод</span></span></div></div>
 <div>
-<label for="ops"><span data-ro>Operațiuni introduse manual pe lună</span><span data-ru>Операций вручную в месяц</span><span class="v" id="opsv">200</span></label>
-<input type="range" id="ops" min="20" max="2000" step="20" value="200">
-<label for="min"><span data-ro>Minute pe o operațiune</span><span data-ru>Минут на одну операцию</span><span class="v" id="minv">2</span></label>
-<input type="range" id="min" min="0.5" max="10" step="0.5" value="2">
-<label for="fir"><span data-ro>Firme pe care le țineți</span><span data-ru>Сколько фирм ведёте</span><span class="v" id="firv">1</span></label>
-<input type="range" id="fir" min="1" max="30" step="1" value="1">
-</div>
-<div class="res" aria-live="polite">
-<p><span data-ro>Timp economisit pe lună</span><span data-ru>Экономия времени в месяц</span></p>
-<div class="big"><span id="hrs">7</span> <span style="font-size:.45em"><span data-ro>ore</span><span data-ru>ч.</span></span></div>
-<p><span data-ro>adică ≈ <b id="days">10</b> zile de lucru pe an</span><span data-ru>это ≈ <b id="days2">10</b> рабочих дней в год</span></p>
-<a class="btn p" href="#contact" style="margin-top:14px;justify-content:center"><span data-ro>Vreau să scap de asta</span><span data-ru>Хочу избавиться от этого</span></a>
+<ul class="lg">
+<li><i style="background:var(--red)"></i><span><span data-ro>Introducere manuală: extrase, facturi, Excel</span><span data-ru>Ручной ввод: выписки, счета, Excel</span></span><em>40%</em></li>
+<li><i style="background:var(--sl)"></i><span><span data-ro>Verificări, rapoarte, întrebări</span><span data-ru>Проверки, отчёты, вопросы</span></span><em>35%</em></li>
+<li><i style="background:light-dark(#b9c6cd,#4b5d66)"></i><span><span data-ro>Alte sarcini</span><span data-ru>Другие задачи</span></span><em>25%</em></li>
+</ul>
+<p class="sum"><span data-ro>Partea roșie se poate face automat. Asta înseamnă <b>≈&nbsp;64&nbsp;de ore</b> și <b>≈&nbsp;57&nbsp;600&nbsp;lei pe an</b> plătiți pentru tastat, care pot merge pe lucru util.</span><span data-ru>Красную часть можно автоматизировать. Это <b>≈ 64 часа</b> в месяц и <b>≈&nbsp;57&nbsp;600&nbsp;лей в год</b> за ручной ввод, которые можно направить на полезную работу.</span></p>
+<a class="btn p" href="#contact"><span data-ro>Vreau să scap de partea roșie</span><span data-ru>Хочу убрать красную часть</span></a>
+<p class="note" style="margin-top:10px"><span data-ro>Cifre orientative pentru exemplu; la fiecare firmă proporțiile diferă.</span><span data-ru>Ориентировочные цифры для примера; в каждой фирме пропорции свои.</span></p>
 </div></div></div></section>
 
 <style>
@@ -219,28 +242,35 @@ set(s||((navigator.language||'').startsWith('ru')?'ru':'ro'));
 }
 
 {
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const $q=q=>document.querySelector(q),$=id=>document.getElementById(id);
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // demo
-const rows=[...document.querySelectorAll('.demo tbody tr')],pb=document.getElementById('pb'),cnt=document.querySelector('.cnt');
-let tm=[];
-const run=()=>{tm.forEach(clearTimeout);tm=[];rows.forEach(r=>r.classList.remove('on'));pb.style.width='0';cnt.textContent='0';
- if(rm){rows.forEach(r=>r.classList.add('on'));pb.style.width='100%';cnt.textContent='214';return}
- const T=2600,t0=performance.now();
- rows.forEach((r,i)=>tm.push(setTimeout(()=>r.classList.add('on'),350+i*T/rows.length)));
- const step=t=>{const k=Math.min(1,(t-t0)/T);cnt.textContent=Math.round(214*k);pb.style.width=(k*100)+'%';if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-const dio=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();dio.disconnect()}},{threshold:.4});
-dio.observe(document.querySelector('.demo'));
-document.getElementById('rp').onclick=run;
-// calculator
-const $=id=>document.getElementById(id);
-const calc=()=>{const o=+$('ops').value,m=+$('min').value,f=+$('fir').value;
- $('opsv').textContent=o;$('minv').textContent=String(m).replace('.',',');$('firv').textContent=f;
- const h=o*m*f/60;$('hrs').textContent=h<10?h.toFixed(1).replace('.',','):Math.round(h);
- const d=Math.round(h*12/8);$('days').textContent=d;$('days2').textContent=d};
-['ops','min','fir'].forEach(i=>$(i).addEventListener('input',calc));calc();
+const scr=$q('#scr'),xl=$q('#xl'),rowsEl=$q('#rows'),pb=$q('#pb'),cnt=$q('.cnt'),win=$q('.win'),imp=$q('#imp');
+const D=[['01.12','Client A SRL','Încasare','Поступление','18 400,00'],['01.12','Furnizor B SRL','Plată','Платёж','-6 250,50'],['02.12','Comision bancar','Cheltuieli','Расходы','-35,00'],['03.12','Client C SRL','Încasare','Поступление','9 120,00'],['04.12','Salarii decembrie','Plată','Платёж','-42 600,00'],['05.12','Furnizor D SRL','Plată','Платёж','-3 480,00'],['05.12','Client E SRL','Încasare','Поступление','12 750,00'],['06.12','Impozit pe venit','Plată','Платёж','-5 210,00']];
+const mk=d=>{const r=document.createElement('div');r.className='r';const neg=d[4].startsWith('-');r.innerHTML=`<span>${d[0]}</span><span>${d[1]}</span><span class="doc"><span data-ro>${d[2]}</span><span data-ru>${d[3]}</span></span><span class="${neg?'m':''}">${d[4].replace('-','−')}</span>`;return r};
+let tm=[];const TT=(f,ms)=>tm.push(setTimeout(f,ms));
+const run=()=>{tm.forEach(clearTimeout);tm=[];scr.className='scr';xl.className='xl';win.classList.remove('hot');rowsEl.querySelectorAll('.r').forEach(r=>r.remove());pb.style.width='0';cnt.textContent='0';
+ const rows=D.map(mk);
+ if(rm){rows.forEach(r=>{r.classList.add('on');rowsEl.appendChild(r)});pb.style.width='100%';cnt.textContent='214';scr.classList.add('done');return}
+ TT(()=>xl.classList.add('in1'),200);
+ TT(()=>{xl.classList.add('in2')},1000);
+ TT(()=>{scr.classList.add('over');win.classList.add('hot')},1500);
+ TT(()=>{xl.className='xl in3';scr.classList.remove('over');scr.classList.add('load');win.classList.remove('hot');imp.classList.add('press')},2000);
+ TT(()=>imp.classList.remove('press'),2250);
+ const t0=2300,dur=2400;
+ rows.forEach((r,k)=>TT(()=>{rowsEl.appendChild(r);requestAnimationFrame(()=>r.classList.add('on','new'));setTimeout(()=>r.classList.remove('new'),900)},t0+k*dur/rows.length));
+ TT(()=>{const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/dur);cnt.textContent=Math.round(214*k);pb.style.width=k*100+'%';if(k<1)requestAnimationFrame(st);else scr.classList.add('done')};requestAnimationFrame(st)},t0);
+};
+const dio=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();dio.disconnect()}},{threshold:.35});dio.observe(scr);
+$q('#rp').onclick=run;
+// pie
+const C=2*Math.PI*80,pv=$q('#pv');
+const pie=()=>{document.querySelectorAll('#pie .sg').forEach(c=>{const v=+c.dataset.v,o=+(c.dataset.o||0);c.style.strokeDashoffset=-(o/100)*C;c.style.strokeDasharray=`${v/100*C-1.5} ${C}`});
+ const goal=4800;if(rm){pv.textContent='4 800';return}const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/1400),e=1-Math.pow(1-k,3);pv.textContent=Math.round(goal*e/10)*10>=1000?(Math.round(goal*e/10)*10).toLocaleString('ro-RO').replace(/\./g,' '):Math.round(goal*e/10)*10;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+document.querySelectorAll('#pie .sg').forEach(c=>{c.style.strokeDashoffset=-((+(c.dataset.o||0))/100)*C});
+const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(pie,150);pio.disconnect()}},{threshold:.45});pio.observe($q('#pie'));
 // form
 const f=$('ff'),st=$('fs'),ru=()=>document.documentElement.classList.contains('ru');
 const T={req:['Completați emailul și mesajul.','Заполните email и сообщение.'],mail:['Verificați adresa de email.','Проверьте адрес email.'],send:['Se trimite…','Отправляется…'],ok:['Mulțumesc! Mesajul a ajuns. Vă răspund pe email în aceeași zi.','Спасибо! Сообщение получено. Отвечу на email в тот же день.'],err:['Nu s-a trimis. Scrieți-ne direct la automatizari1cmd@gmail.com sau pe Facebook.','Не отправилось. Напишите на automatizari1cmd@gmail.com или в Facebook.']};
