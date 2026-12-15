@@ -113,7 +113,7 @@ header{border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10;backgr
 </div></div>
 <div class="bar"><span id="pb"></span></div>
 </div>
-<div class="run"><p class="ok"><span class="okt">✓ <span data-ro>214 documente create · 0 dubluri · 4 secunde</span><span data-ru>214 документов создано · 0 дублей · 4 секунды</span></span></p><button class="rp" id="rp" type="button"><span data-ro>↻ Încă o dată</span><span data-ru>↻ Ещё раз</span></button></div>
+<div class="run"><p class="ok"><span class="okt">✓ <span data-ro>214 documente create · 0 dubluri · 4 secunde</span><span data-ru>214 документов создано · 0 дублей · 4 секунды</span></span></p></div>
 <p class="note"><span data-ro>Exemplu ilustrativ, date inventate.</span><span data-ru>Пример для иллюстрации, данные вымышленные.</span></p>
 </div>
 </div>
@@ -261,14 +261,14 @@ const run=()=>{tm.forEach(clearTimeout);tm=[];scr.className='scr';xl.className='
  TT(()=>imp.classList.remove('press'),2250);
  const t0=2300,dur=2400;
  rows.forEach((r,k)=>TT(()=>{rowsEl.appendChild(r);requestAnimationFrame(()=>r.classList.add('on','new'));setTimeout(()=>r.classList.remove('new'),900)},t0+k*dur/rows.length));
- TT(()=>{const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/dur);cnt.textContent=Math.round(214*k);pb.style.width=k*100+'%';if(k<1)requestAnimationFrame(st);else scr.classList.add('done')};requestAnimationFrame(st)},t0);
+ TT(()=>{const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/dur);cnt.textContent=Math.round(214*k);pb.style.width=k*100+'%';if(k<1)requestAnimationFrame(st);else{scr.classList.add('done');TT(run,4000)}};requestAnimationFrame(st)},t0);
 };
 const dio=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();dio.disconnect()}},{threshold:.35});dio.observe(scr);
-$q('#rp').onclick=run;
 // pie
 const C=2*Math.PI*80,pv=$q('#pv');
+const pieReset=()=>{document.querySelectorAll('#pie .sg').forEach(c=>{c.style.transition='none';c.style.strokeDasharray=`0 ${C}`;c.getBoundingClientRect();c.style.transition=''});pv.textContent='0'};
 const pie=()=>{document.querySelectorAll('#pie .sg').forEach(c=>{const v=+c.dataset.v,o=+(c.dataset.o||0);c.style.strokeDashoffset=-(o/100)*C;c.style.strokeDasharray=`${v/100*C-1.5} ${C}`});
- const goal=4800;if(rm){pv.textContent='4 800';return}const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/1400),e=1-Math.pow(1-k,3);pv.textContent=Math.round(goal*e/10)*10>=1000?(Math.round(goal*e/10)*10).toLocaleString('ro-RO').replace(/\./g,' '):Math.round(goal*e/10)*10;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+ const goal=4800;if(rm){pv.textContent='4 800';return}const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/1400),e=1-Math.pow(1-k,3);pv.textContent=Math.round(goal*e/10)*10>=1000?(Math.round(goal*e/10)*10).toLocaleString('ro-RO').replace(/\./g,' '):Math.round(goal*e/10)*10;if(k<1)requestAnimationFrame(st);else setTimeout(()=>{pieReset();setTimeout(pie,400)},10000)};requestAnimationFrame(st)};
 document.querySelectorAll('#pie .sg').forEach(c=>{c.style.strokeDashoffset=-((+(c.dataset.o||0))/100)*C});
 const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(pie,150);pio.disconnect()}},{threshold:.45});pio.observe($q('#pie'));
 // form
