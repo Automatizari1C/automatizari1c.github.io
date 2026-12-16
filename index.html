@@ -3,358 +3,263 @@
 <head>
 <meta name="google-site-verification" content="Ou-JfHNABFFBS9Lih1fVuQh8q4NrxRRWsgjRf7IEL9w" />
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automatizări 1C Moldova</title>
-<meta name="claude:search" content="Pagină de prezentare pentru un programator 1C din Moldova care automatizează importul extraselor bancare, al facturilor din e-Factura și actualizarea rapoartelor în 1C Contabilitate. Are o secțiune cu servicii, pașii colaborării, întrebări frecvente și contacte, în română și rusă. Arată ca un site de servicii pentru contabili, cu un exemplu vizual de extras importat.">
-<meta name="description" content="Programator 1C în Moldova: import automat al extraselor bancare și de card, facturi e-Factura, rapoarte la formularele noi (IALS18 → IALS21). Preț fix, plata după ce funcționează.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Automatizări 1C Moldova — extrasele și facturile intră în 1C singure</title>
+<meta name="description" content="Programator 1C în Moldova: import automat al extraselor bancare și de card, facturi e-Factura, încasări FiscalCloud, rapoarte SFS din 1C (IALS21). Preț fix, plata după ce funcționează.">
+<meta name="theme-color" content="#0F2A23">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://automatizari1c.github.io/">
 <meta property="og:title" content="Automatizări 1C Moldova — extrasele și facturile intră în 1C singure">
-<meta property="og:description" content="Import automat al extraselor bancare și de card, facturi e-Factura, importuri din Excel, rapoarte la formularele noi. Preț fix, plata după ce funcționează.">
+<meta property="og:description" content="Import automat al extraselor bancare și de card, facturi e-Factura, FiscalCloud, rapoarte SFS din 1C. Preț fix, plata după ce funcționează.">
 <meta property="og:image" content="https://automatizari1c.github.io/poster.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="1500">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#4a5560,#a9b6bf);--red:#e3120b;--sl:light-dark(#2e6f8e,#7fb6cf);--pn:light-dark(#e3ecf0,#18262e);--ln:light-dark(#d4dde2,#2a3a43)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .4em}
-h2{font-size:clamp(28px,4vw,40px)}
-a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.p{background:var(--red);border-color:var(--red);color:#fff}
-section{padding:64px 0;border-top:1px solid var(--ln)}
-[data-ru]{display:none}html.ru [data-ro]{display:none}html.ru [data-ru]{display:revert}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
-.mbar{display:none}
-@media(max-width:640px){body{font-size:15.5px}section{padding:44px 0}.w{padding:0 16px}
-.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
-.mbar a{flex:1;justify-content:center;min-height:48px;padding:0 10px;font-size:15px}
-footer{padding-bottom:96px!important}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="icon" href="logo.jpg">
+<link rel="preload" href="fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('lang')||((navigator.language||'').indexOf('ru')===0?'ru':'ro');if(l==='ru'){document.documentElement.classList.add('ru');document.documentElement.lang='ru'}}catch(e){}</script>
 </head>
 <body>
+<a class="sr" href="#main">Sari la conținut</a>
 
-<style>
-header{border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.top{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
-.tab{background:var(--red);color:#fff;font:700 15px/1 Inter,sans-serif;padding:8px 10px;border-radius:3px}
-.top b{font-family:"Source Serif 4",serif;font-size:20px}
-.top nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-.top nav a{text-decoration:none;color:var(--mut)}
-.lang{display:flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden}
-.lang button{border:0;background:none;color:var(--ink);font:600 14px Inter;min-width:44px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media(max-width:1000px){.top nav{display:none}.top .lang{margin-left:auto}.top b{font-size:17px}.top{min-height:58px;gap:10px;flex-wrap:nowrap}}
-</style>
-<header><div class="w top">
-<span class="tab">1C</span><b>Automatizări 1C Moldova</b>
-<nav><a href="#servicii"><span data-ro>Servicii</span><span data-ru>Услуги</span></a><a href="#preturi"><span data-ro>Prețuri</span><span data-ru>Цены</span></a><a href="#cum"><span data-ro>Cum lucrăm</span><span data-ru>Как работаем</span></a><a href="#intrebari"><span data-ro>Întrebări</span><span data-ru>Вопросы</span></a><a href="#calcul"><span data-ro>Cât costă manualul</span><span data-ru>Цена ручного ввода</span></a><a href="#contact"><span data-ro>Contact</span><span data-ru>Контакты</span></a></nav>
-<div class="lang"><button id="bro" aria-pressed="true">RO</button><button id="bru" aria-pressed="false">RU</button></div>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 200 200">
+    <defs><path id="sc" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+    <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="6"/>
+    <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="3"/>
+    <text font-family="Unbounded,sans-serif" font-size="15" font-weight="700" fill="currentColor"><textPath href="#sc" textLength="440" lengthAdjust="spacing">AUTOMATIZĂRI 1C ✦ MOLDOVA ✦ CHIȘINĂU ✦</textPath></text>
+  </symbol>
+</svg>
 
-<style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:56px 20px 64px}
-@media(max-width:640px){.hero{padding:28px 16px 44px}}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero p{font-size:18px;color:var(--mut);max-width:34em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
-.note{font-size:14px;color:var(--mut)}
-.scr{position:relative;padding-top:8px}
-.win{background:light-dark(#fbfbf7,#16232a);border:1px solid var(--ln);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(46,111,142,.55);font-size:13px;transition:box-shadow .3s,transform .3s}
-.win.hot{box-shadow:0 0 0 3px #1d8a4e,0 24px 60px -28px rgba(29,138,78,.6);transform:scale(1.01)}
-.wt{display:flex;align-items:center;gap:6px;background:light-dark(#f2e9a6,#3b3a22);padding:8px 12px;font-weight:600;font-size:12px;color:light-dark(#4a4320,#e9e2b0)}
-.wt i{width:10px;height:10px;border-radius:50%;background:light-dark(#d8cc78,#6b6838)}.wt span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--ln)}
-.tb .b1,.tb .b2{border:1px solid var(--ln);border-radius:4px;padding:4px 8px;font-size:12px;background:var(--bg);white-space:nowrap}
-.tb .b2{border-color:#e0b100;background:light-dark(#fff6c9,#3a3415);font-weight:600;transition:transform .2s}
-.tb .b2.press{transform:scale(.94)}
-.cntw{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);font-size:12px;white-space:nowrap}.cntw b{color:var(--ink)}
-.th,.r{display:grid;grid-template-columns:64px minmax(0,1.6fr) minmax(0,1fr) 92px;gap:8px;padding:7px 10px;align-items:center}
-.th{background:light-dark(#eef2f4,#1b2b33);font-size:11px;color:var(--mut);font-weight:600}
-.th span:last-child,.r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.rows{position:relative;height:236px;overflow:hidden}
-.r{border-bottom:1px solid var(--ln);opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s,background 1.2s}
-.r.on{opacity:1;transform:none}.r.new{background:light-dark(#e7f6ec,#163a26)}
-.r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.r .m{color:var(--red)}
-.empty,.drop{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--mut);transition:opacity .3s}
-.drop{opacity:0;border:2px dashed #1d8a4e;margin:8px;border-radius:8px;color:#1d8a4e;font-weight:600;background:light-dark(#f0faf3,#12301f)}
-.scr.over .drop{opacity:1}.scr.over .empty,.scr.done .empty,.scr.load .empty{opacity:0}
-.xl{position:absolute;z-index:3;top:-6px;right:6px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 10px 8px 8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);font-size:12px;font-weight:600;transform:translate(0,-34px) rotate(6deg);opacity:0;pointer-events:none}
-.xl b{display:grid;place-items:center;width:28px;height:32px;border-radius:4px;background:#1d6f42;color:#fff;font:700 15px Inter}
-.xl.in1{opacity:1;transform:translate(0,0) rotate(-4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.xl.in2{opacity:1;transform:translate(-150px,170px) rotate(0) scale(.95);transition:transform .9s cubic-bezier(.5,0,.2,1)}
-.xl.in3{opacity:0;transform:translate(-150px,190px) scale(.6);transition:transform .35s,opacity .35s}
-.bar{height:4px;background:var(--ln)}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d8a4e,var(--sl))}
-.run{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;min-height:36px}
-.ok{margin:0;color:light-dark(#1f7a3d,#6fd394);font-weight:600;opacity:0;transition:opacity .4s}.scr.done .ok{opacity:1}
-.rp{border:1px solid var(--sl);background:none;color:var(--sl);font:600 13px Inter;border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer}
-.scr .note{font-size:12px;margin:6px 0 0}
-.hl{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--red) 28%,transparent) 0)}
-@media(max-width:480px){.th,.r{grid-template-columns:54px minmax(0,1fr) 80px;font-size:12px}.doc{display:none}.xl{right:0}.xl.in2{transform:translate(-90px,160px)}.xl.in3{transform:translate(-90px,180px) scale(.6)}.hero p{font-size:16.5px}.cta .btn{flex:1 1 100%;justify-content:center}}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}}
-</style>
-<div class="w hero">
-<div>
-<h1><span data-ro>Extrasele și facturile intră în 1C <span class=hl>singure</span>.</span><span data-ru>Выписки и счета попадают в 1С <span class=hl>сами</span>.</span></h1>
-<p><span data-ro>Programator 1C pentru contabili și firme din Moldova. Automatizez în 1C: Contabilitate pentru Moldova tot ce introduceți manual: extrase bancare și de card, facturi din e-Factura, importuri din Excel, rapoarte la formularele noi.</span><span data-ru>Программист 1С для бухгалтеров и компаний Молдовы. Автоматизирую в 1С: Бухгалтерия для Молдовы всё, что вы вводите вручную: банковские и карточные выписки, счета e-Factura, загрузки из Excel, отчёты по новым формам.</span></p>
-<div class="cta"><a class="btn p" href="#contact"><span data-ro>Scrieți un mesaj</span><span data-ru>Написать сообщение</span></a><a class="btn" href="https://www.facebook.com/Automatizari1C/"><span data-ro>Scrieți pe Facebook</span><span data-ru>Написать в Facebook</span></a></div>
-<div class="note"><span data-ro>automatizari1cmd@gmail.com · Preț fix, plata după ce vedeți că funcționează.</span><span data-ru>automatizari1cmd@gmail.com · Фиксированная цена, оплата после того, как всё заработает.</span></div>
-</div>
-<div class="scr" id="scr" aria-label="Exemplu de import">
-<div class="xl" id="xl"><b>X</b><span>extras_decembrie.xlsx</span></div>
-<div class="win">
-<div class="wt"><i></i><i></i><i></i><span><span data-ro>1C:Contabilitate — Extrase bancare</span><span data-ru>1С:Бухгалтерия — Банковские выписки</span></span></div>
-<div class="tb"><span class="b1"><span data-ro>+ Creează</span><span data-ru>+ Создать</span></span><span class="b2" id="imp"><span data-ro>⤓ Import extras</span><span data-ru>⤓ Загрузить выписку</span></span><span class="cntw"><b class="cnt">0</b> / 214</span></div>
-<div class="tbl">
-<div class="th"><span><span data-ro>Data</span><span data-ru>Дата</span></span><span><span data-ro>Contragent</span><span data-ru>Контрагент</span></span><span class="doc"><span data-ro>Operațiune</span><span data-ru>Операция</span></span><span><span data-ro>Sumă</span><span data-ru>Сумма</span></span></div>
-<div class="rows" id="rows">
-<p class="empty" id="empty"><span data-ro>Nu sunt înregistrări</span><span data-ru>Нет записей</span></p>
-<p class="drop" id="drop"><span data-ro>Eliberați fișierul pentru import</span><span data-ru>Отпустите файл для загрузки</span></p>
-</div></div>
-<div class="bar"><span id="pb"></span></div>
-</div>
-<div class="run"><p class="ok"><span class="okt">✓ <span data-ro>214 documente create · 0 dubluri · 4 secunde</span><span data-ru>214 документов создано · 0 дублей · 4 секунды</span></span></p></div>
-<p class="note"><span data-ro>Exemplu ilustrativ, date inventate.</span><span data-ru>Пример для иллюстрации, данные вымышленные.</span></p>
-</div>
-</div>
+<header class="hd" id="hd">
+  <div class="w">
+    <a class="logo" href="#top" aria-label="Automatizări 1C Moldova"><i>1C</i><span>Automatizări 1C</span></a>
+    <nav class="nav" aria-label="Meniu">
+      <a href="#servicii"><span data-ro>Servicii</span><span data-ru>Услуги</span></a>
+      <a href="#calcul"><span data-ro>Calculator</span><span data-ru>Калькулятор</span></a>
+      <a href="#cum"><span data-ro>Cum lucrăm</span><span data-ru>Как работаем</span></a>
+      <a href="#preturi"><span data-ro>Prețuri</span><span data-ru>Цены</span></a>
+      <a href="#intrebari"><span data-ro>Întrebări</span><span data-ru>Вопросы</span></a>
+    </nav>
+    <div class="lng" role="group" aria-label="Limba / Язык"><button type="button" data-l="ro" aria-pressed="true">RO</button><button type="button" data-l="ru" aria-pressed="false">RU</button></div>
+    <a class="btn s cta-h" href="#contact"><span data-ro>Scrieți-mi</span><span data-ru>Написать</span></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnu"><span></span><span></span><b class="sr">Meniu</b></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="mnu" id="mnu" aria-label="Meniu mobil">
+  <a href="#servicii"><span data-ro>Servicii</span><span data-ru>Услуги</span></a>
+  <a href="#calcul"><span data-ro>Calculator</span><span data-ru>Калькулятор</span></a>
+  <a href="#cum"><span data-ro>Cum lucrăm</span><span data-ru>Как работаем</span></a>
+  <a href="#preturi"><span data-ro>Prețuri</span><span data-ru>Цены</span></a>
+  <a href="#intrebari"><span data-ro>Întrebări</span><span data-ru>Вопросы</span></a>
+  <a class="btn" href="#contact"><span data-ro>Scrieți-mi</span><span data-ru>Написать</span></a>
+</nav>
 
-<style>
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--ln);border:1px solid var(--ln);margin-top:24px}
-.grid div{background:var(--bg);padding:24px;}
-@media(max-width:640px){.grid div{padding:18px}.grid h3{font-size:20px}}
-.grid h3{font-size:22px}.grid p{margin:0;color:var(--mut)}
-</style>
-<section id="servicii"><div class="w">
-<h2><span data-ro>Ce automatizez</span><span data-ru>Что автоматизирую</span></h2>
-<div class="grid">
-<div><h3><span data-ro>Extrase bancare</span><span data-ru>Банковские выписки</span></h3><p><span data-ro>Pentru orice bancă din Moldova. Contragentul se găsește după IDNO, comisioanele merg pe cheltuieli.</span><span data-ru>Для любого банка Молдовы. Контрагент — по IDNO, комиссии — в расходы.</span></p></div>
-<div><h3><span data-ro>Extrase de card</span><span data-ru>Карточные выписки</span></h3><p><span data-ro>O lună întreagă dintr-un fișier, câte un extras pe zi: plăți, comisioane, numerar.</span><span data-ru>Целый месяц из одного файла, по выписке на день: платежи, комиссии, наличные.</span></p></div>
-<div><h3>e-Factura</h3><p><span data-ro>Facturile emise și primite intră cu data lor, fără dubluri, cu TVA determinat automat.</span><span data-ru>Выставленные и полученные счета — со своей датой, без дублей, с автоматическим НДС.</span></p></div>
-<div><h3><span data-ro>Rapoarte noi</span><span data-ru>Новые отчёты</span></h3><p><span data-ro>Actualizarea rapoartelor la ultimele formulare, de exemplu IALS18 → IALS21.</span><span data-ru>Перенос отчётов на последние формы, например IALS18 → IALS21.</span></p></div>
-<div><h3><span data-ro>Importuri din Excel</span><span data-ru>Загрузка из Excel</span></h3><p><span data-ro>Primiți un Excel într-un format oarecare? Îmi arătați cum îl introduceți acum și fac importul.</span><span data-ru>Получаете Excel в произвольном формате? Покажите, как вводите сейчас, — сделаю загрузку.</span></p></div>
-<div><h3><span data-ro>Orice operație repetitivă</span><span data-ru>Любая рутина</span></h3><p><span data-ro>Dacă se repetă lunar și aveți un exemplu, aproape sigur se poate automatiza.</span><span data-ru>Если повторяется каждый месяц и есть пример — почти наверняка можно автоматизировать.</span></p></div>
-</div></div></section>
+<main id="main">
+<section class="hero" id="top">
+  <div class="w">
+    <div>
+      <h1>
+        <span data-ro><span class="ln"><span>Extrasele</span></span><span class="ln"><span>și facturile</span></span><span class="ln"><span>intră în 1C</span></span><span class="ln"><span>singure.</span></span></span>
+        <span data-ru><span class="ln"><span>Выписки</span></span><span class="ln"><span>и счета</span></span><span class="ln"><span>попадают</span></span><span class="ln"><span>в 1С сами.</span></span></span>
+      </h1>
+      <p class="lead hx"><span data-ro>Programator 1C pentru contabili și firme din Moldova. Ce introduceți acum de mână, rând cu rând, intră în 1C dintr-un singur clic: extrase bancare și de card, facturi din e-Factura, încasări din FiscalCloud, rapoarte pentru SFS.</span><span data-ru>Программист 1С для бухгалтеров и фирм Молдовы. То, что вы сейчас вводите вручную, строка за строкой, попадает в 1С одним нажатием: банковские и карточные выписки, счета из e-Factura, выручка из FiscalCloud, отчёты для ГНС.</span></p>
+      <div class="acts hx">
+        <a class="btn s" href="#contact"><span data-ro>Cereți o evaluare gratuită</span><span data-ru>Бесплатная оценка</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn o" href="#preturi"><span data-ro>Vedeți prețurile</span><span data-ru>Посмотреть цены</span></a>
+      </div>
+      <ul class="facts hx">
+        <li><svg><use href="#i-check"/></svg><span data-ro>Fără avans</span><span data-ru>Без предоплаты</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-ro>Preț fix, stabilit înainte</span><span data-ru>Фиксированная цена заранее</span></li>
+        <li><svg><use href="#i-check"/></svg><span data-ro>Copie de rezervă la fiecare pas</span><span data-ru>Резервная копия на каждом шаге</span></li>
+      </ul>
+    </div>
 
+    <div class="scene" id="scene" aria-label="Animație: extrasul bancar intră automat în 1C">
+      <div class="paper" id="paper" aria-hidden="true">
+        <div class="feed" id="feed"></div>
+      </div>
+      <div class="win" id="win" aria-hidden="true">
+        <div class="tt"><i></i><i></i><i></i><span><span data-ro>1C:Contabilitate — Extrase bancare</span><span data-ru>1С:Бухгалтерия — Банковские выписки</span></span></div>
+        <div class="tb"><span class="k"><span data-ro>+ Creează</span><span data-ru>+ Создать</span></span><span class="k y" id="ibtn"><span data-ro>Import extras</span><span data-ru>Загрузить выписку</span></span><span class="c"><span id="cnt">0</span><small> / 214</small></span></div>
+        <div class="hdr"><span data-ro>Data</span><span data-ru>Дата</span><span><span data-ro>Contragent</span><span data-ru>Контрагент</span></span><span><span data-ro>Suma, lei</span><span data-ru>Сумма, лей</span></span></div>
+        <div class="rows" id="rows"><p class="empty" id="empty"><span data-ro>Nu sunt înregistrări</span><span data-ru>Нет записей</span></p></div>
+      </div>
+      <svg class="stamp" id="stamp" viewBox="0 0 200 200" aria-hidden="true"><use href="#i-stamp"/>
+        <text x="100" y="96" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="16" fill="currentColor" data-ro>IMPORTAT</text>
+        <text x="100" y="96" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="12.5" fill="currentColor" data-ru>ЗАГРУЖЕНО</text>
+        <text x="100" y="122" text-anchor="middle" font-family="Onest,sans-serif" font-weight="700" font-size="15" fill="currentColor">214 / 214</text>
+      </svg>
+      <p class="cap"><span data-ro>Exemplu ilustrativ, date inventate.</span><span data-ru>Пример для иллюстрации, данные вымышленные.</span></p>
+    </div>
+  </div>
+</section>
 
-<style>
-.pie{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;margin-top:24px}
-.pie svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
-.pie circle{fill:none;stroke-width:22;transition:stroke-dasharray 1.4s cubic-bezier(.3,.7,.2,1)}
-.pw{position:relative}.pc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.pc b{font:700 clamp(30px,6vw,40px)/1 "Source Serif 4",serif;color:var(--red);font-variant-numeric:tabular-nums}
-.pc>span{font-size:13px;color:var(--mut);margin-top:4px}
-.lg{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:12px}
-.lg li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:baseline;font-size:16px}
-.lg i{width:14px;height:14px;border-radius:3px;align-self:center}
-.lg em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
-.sum{background:var(--pn);border-radius:10px;padding:16px 18px;margin:0 0 16px;font-size:17px}
-.sum b{color:var(--red)}
-@media(max-width:760px){.pie{grid-template-columns:minmax(0,1fr);gap:20px}.pw{max-width:260px;margin:0 auto;width:100%}}
-</style>
-<section id="calcul"><div class="w">
-<h2><span data-ro>Pe ce plătiți, de fapt, operatorul 1C?</span><span data-ru>За что вы на самом деле платите оператору 1С?</span></h2>
-<p style="color:var(--mut);margin:0;max-width:60ch"><span data-ro>Un exemplu de lună obișnuită: operator cu salariul de 12 000 lei, 160 de ore de lucru.</span><span data-ru>Пример обычного месяца: оператор с зарплатой 12 000 лей, 160 рабочих часов.</span></p>
-<div class="pie" id="pie">
-<div class="pw"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" stroke="var(--ln)"/><circle class="sg" data-v="40" cx="100" cy="100" r="80" stroke="var(--red)" stroke-dasharray="0 503"/><circle class="sg" data-v="35" data-o="40" cx="100" cy="100" r="80" stroke="var(--sl)" stroke-dasharray="0 503"/><circle class="sg" data-v="25" data-o="75" cx="100" cy="100" r="80" stroke="light-dark(#b9c6cd,#4b5d66)" stroke-dasharray="0 503"/></svg>
-<div class="pc"><b><span id="pv">0</span> lei</b><span><span data-ro>pe lună doar pe tastat</span><span data-ru>в месяц только на ввод</span></span></div></div>
-<div>
-<ul class="lg">
-<li><i style="background:var(--red)"></i><span><span data-ro>Introducere manuală: extrase, facturi, Excel</span><span data-ru>Ручной ввод: выписки, счета, Excel</span></span><em>40%</em></li>
-<li><i style="background:var(--sl)"></i><span><span data-ro>Verificări, rapoarte, întrebări</span><span data-ru>Проверки, отчёты, вопросы</span></span><em>35%</em></li>
-<li><i style="background:light-dark(#b9c6cd,#4b5d66)"></i><span><span data-ro>Alte sarcini</span><span data-ru>Другие задачи</span></span><em>25%</em></li>
-</ul>
-<p class="sum"><span data-ro>Partea roșie se poate face automat. Asta înseamnă <b>≈&nbsp;64&nbsp;de ore</b> și <b>≈&nbsp;57&nbsp;600&nbsp;lei pe an</b> plătiți pentru tastat, care pot merge pe lucru util.</span><span data-ru>Красную часть можно автоматизировать. Это <b>≈ 64 часа</b> в месяц и <b>≈&nbsp;57&nbsp;600&nbsp;лей в год</b> за ручной ввод, которые можно направить на полезную работу.</span></p>
-<a class="btn p" href="#contact"><span data-ro>Vreau să scap de partea roșie</span><span data-ru>Хочу убрать красную часть</span></a>
-<p class="note" style="margin-top:10px"><span data-ro>Cifre orientative pentru exemplu; la fiecare firmă proporțiile diferă.</span><span data-ru>Ориентировочные цифры для примера; в каждой фирме пропорции свои.</span></p>
-</div></div></div></section>
+<div class="tape" aria-hidden="true"><div class="tr" id="tape"><span>MAIB</span><span>Victoriabank</span><span>MICB</span><span>OTP Bank</span><span>e-Factura</span><span>FiscalCloud</span><span>SFS · IALS21</span><span>Excel</span><span>DBF · XML · CSV</span></div></div>
 
-<style>
-#preturi .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:56px;align-items:start}
-.pi{position:sticky;top:96px}
-.pi p{color:var(--mut);max-width:34ch;margin:0 0 14px}
-.pi .pay{color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.35;border-left:3px solid var(--red);padding-left:14px;margin:22px 0}
-.pg{margin:0 0 34px}.pg:last-child{margin-bottom:0}
-.pg h3{font-size:22px;padding-bottom:8px;margin:0;border-bottom:2px solid var(--ink)}
-.pg dl{margin:0}
-.pr{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
-.pr dt{flex:0 1 auto}
-.pr::after{content:"";order:1;flex:1 1 24px;min-width:24px;border-bottom:1px dotted color-mix(in srgb,var(--mut) 60%,transparent);transform:translateY(-5px)}
-.pr dd{order:2;margin:0;white-space:nowrap;text-align:right}
-.pv b{font:700 19px/1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
-.pv small{font-size:13px;color:var(--mut)}
-.pv:not(:has(b)){font-style:italic;color:var(--mut)}
-.pfn{font-size:14px;color:var(--mut);margin:18px 0 0}
-@media(max-width:860px){#preturi .w{grid-template-columns:minmax(0,1fr);gap:28px}.pi{position:static}}
-@media(max-width:480px){.pr{flex-wrap:wrap;gap:2px 10px}.pr::after{display:none}.pr dd{margin-left:auto}}
-</style>
-<section id="preturi"><div class="w">
-<div class="pi">
-<h2><span data-ro>Prețuri</span><span data-ru>Цены</span></h2>
-<p><span data-ro>Prețul se fixează înainte de lucru și nu se schimbă pe parcurs. Analiza a ceea ce se poate automatiza este gratuită.</span><span data-ru>Цена фиксируется до начала работы и не меняется по ходу. Анализ того, что можно автоматизировать, бесплатный.</span></p>
-<p class="pay"><span data-ro>Fără avans: plătiți fiecare automatizare după ce o testați pe datele dumneavoastră.</span><span data-ru>Без предоплаты: каждую автоматизацию вы оплачиваете после проверки на своих данных.</span></p>
-<a class="btn p" href="#contact"><span data-ro>Cereți o evaluare</span><span data-ru>Запросить оценку</span></a>
-</div>
-<div>
-<div class="pg"><h3><span data-ro>Importuri MAIB și e-Factura</span><span data-ru>Импорт MAIB и e-Factura</span></h3><dl>
-<div class="pr"><dt><span data-ro>Import extras de cont MAIB</span><span data-ru>Импорт выписки по счёту MAIB</span></dt><dd><span class="pv"><b>1 800</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Import extras de card MAIB</span><span data-ru>Импорт карточной выписки MAIB</span></dt><dd><span class="pv"><b>1 800</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Import e-Factura: facturi emise</span><span data-ru>Импорт e-Factura: выставленные счета</span></dt><dd><span class="pv"><b>1 600</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Import e-Factura: facturi primite</span><span data-ru>Импорт e-Factura: полученные счета</span></dt><dd><span class="pv"><b>1 600</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-</dl></div>
-<div class="pg"><h3><span data-ro>Importuri noi</span><span data-ru>Новые загрузки</span></h3><dl>
-<div class="pr"><dt><span data-ro>Extras de la altă bancă (Victoriabank, MICB și altele)</span><span data-ru>Выписка другого банка (Victoriabank, MICB и другие)</span></dt><dd><span class="pv"><small><span data-ro>de la</span><span data-ru>от</span></small> <b>2 000</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Încasări din FiscalCloud (rapoarte Z)</span><span data-ru>Выручка из FiscalCloud (Z-отчёты)</span></dt><dd><span class="pv"><small><span data-ro>de la</span><span data-ru>от</span></small> <b>2 000</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Import pentru altă configurație 1C</span><span data-ru>Загрузка для другой конфигурации 1С</span></dt><dd><span class="pv"><small><span data-ro>de la</span><span data-ru>от</span></small> <b>2 500</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-</dl></div>
-<div class="pg"><h3><span data-ro>Rapoarte</span><span data-ru>Отчёты</span></h3><dl>
-<div class="pr"><dt><span data-ro>Raport SFS generat din 1C (de exemplu IALS21)</span><span data-ru>Отчёт для ГНС из 1С (например, IALS21)</span></dt><dd><span class="pv"><b>2 500</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Actualizarea unui raport simplu</span><span data-ru>Обновление простого отчёта</span></dt><dd><span class="pv"><b>1 500</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Raport intern nou</span><span data-ru>Новый внутренний отчёт</span></dt><dd><span class="pv"><small><span data-ro>de la</span><span data-ru>от</span></small> <b>1 500</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-</dl></div>
-<div class="pg"><h3><span data-ro>Automatizări la cerere</span><span data-ru>Автоматизация по запросу</span></h3><dl>
-<div class="pr"><dt><span data-ro>Automatizare mică</span><span data-ru>Небольшая автоматизация</span></dt><dd><span class="pv"><b>1 400</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Automatizare medie</span><span data-ru>Средняя автоматизация</span></dt><dd><span class="pv"><b>2 500</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Automatizare mare</span><span data-ru>Крупная автоматизация</span></dt><dd><span class="pv"><span data-ro>la estimare</span><span data-ru>по оценке</span></span></dd></div>
-</dl></div>
-<div class="pg"><h3><span data-ro>Suport</span><span data-ru>Поддержка</span></h3><dl>
-<div class="pr"><dt><span data-ro>Intervenție rapidă, reparare eroare</span><span data-ru>Срочная помощь, исправление ошибки</span></dt><dd><span class="pv"><b>600</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Oră de lucru</span><span data-ru>Час работы</span></dt><dd><span class="pv"><b>600</b>&nbsp;<small><span data-ro>lei</span><span data-ru>лей</span></small></span></dd></div>
-<div class="pr"><dt><span data-ro>Abonament de suport</span><span data-ru>Абонемент на поддержку</span></dt><dd><span class="pv"><b>600</b>&nbsp;<small><span data-ro>lei / lună</span><span data-ru>лей / мес.</span></small></span></dd></div>
-</dl></div>
-<p class="pfn"><span data-ro>Prețurile fixe sunt pentru 1C: Contabilitate pentru Moldova 1.1. Pentru alte configurații prețul exact îl confirm după ce văd programul.</span><span data-ru>Фиксированные цены — для 1С: Бухгалтерия для Молдовы 1.1. Для других конфигураций точную цену подтверждаю, посмотрев программу.</span></p>
-</div>
-</div></section>
+<section class="sec" id="servicii">
+  <div class="w">
+    <div class="sh rv">
+      <h2><span data-ro>Ce automatizez</span><span data-ru>Что автоматизирую</span></h2>
+      <p><span data-ro>Lucrez în 1C: Contabilitate pentru Moldova și analizez și alte configurații. Totul prin prelucrări externe, fără să stric actualizările programului.</span><span data-ru>Работаю в 1С: Бухгалтерия для Молдовы и разбираю другие конфигурации. Всё через внешние обработки, не ломая обновления программы.</span></p>
+    </div>
+    <div class="cards">
+      <article class="card big rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></div>
+        <h3><span data-ro>Extrase bancare</span><span data-ru>Банковские выписки</span></h3>
+        <p><span data-ro>Fișierul descărcat din internet banking devine extras completat în 1C: contragentul găsit după IDNO, comisioanele pe cheltuieli, transferurile între conturile proprii separat. Fără dubluri la al doilea import.</span><span data-ru>Файл из интернет-банкинга превращается в заполненную выписку в 1С: контрагент по IDNO, комиссии на расходы, переводы между своими счетами отдельно. Без дублей при повторной загрузке.</span></p>
+        <div class="more"><span>MAIB</span><span>Victoriabank</span><span>MICB</span><span>OTP</span><span data-ro>și altele</span><span data-ru>и другие</span></div>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3><span data-ro>Extrase de card</span><span data-ru>Карточные выписки</span></h3>
+        <p><span data-ro>O lună întreagă dintr-un fișier: plăți, comisioane, retrageri de numerar, câte un extras pe zi.</span><span data-ru>Целый месяц из одного файла: платежи, комиссии, снятие наличных, по выписке на день.</span></p>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg></div>
+        <h3>e-Factura</h3>
+        <p><span data-ro>Facturile emise și primite intră cu data lor, cu TVA-ul pe cote și fără dubluri.</span><span data-ru>Выставленные и полученные счета попадают со своей датой, НДС по ставкам, без дублей.</span></p>
+        <div class="more"><span data-ro>emise</span><span data-ru>выставленные</span><span data-ro>primite</span><span data-ru>полученные</span></div>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18l-2.5-1.6L12 21l-2.5-1.6L7 21z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></div>
+        <h3>FiscalCloud</h3>
+        <p><span data-ro>Rapoartele Z de pe toate aparatele devin încasări în casă pe zile, separat numerar și card, pe cote de TVA.</span><span data-ru>Z-отчёты со всех аппаратов превращаются в поступления в кассу по дням, отдельно наличные и карта, по ставкам НДС.</span></p>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3><span data-ro>Rapoarte pentru SFS</span><span data-ru>Отчёты для ГНС</span></h3>
+        <p><span data-ro>Rapoartele aduse la formularele noi, cu XML gata de încărcat. De exemplu IALS18 → IALS21.</span><span data-ru>Отчёты по новым формам с готовым к загрузке XML. Например, IALS18 → IALS21.</span></p>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/></svg></div>
+        <h3><span data-ro>Importuri din Excel</span><span data-ru>Загрузка из Excel</span></h3>
+        <p><span data-ro>Nomenclator, contragenți, prețuri, solduri inițiale, din fișierul pe care îl aveți deja.</span><span data-ru>Номенклатура, контрагенты, цены, начальные остатки, из файла, который у вас уже есть.</span></p>
+      </article>
+      <article class="card big rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3><span data-ro>Orice operație care se repetă lunar</span><span data-ru>Любая ежемесячная рутина</span></h3>
+        <p><span data-ro>Dacă o faceți în fiecare lună și aveți un exemplu, aproape sigur se poate automatiza. Îmi arătați cum o faceți acum, vă spun sincer dacă merită și cât costă.</span><span data-ru>Если вы делаете это каждый месяц и есть пример, почти наверняка это можно автоматизировать. Покажите, как делаете сейчас, и я честно скажу, стоит ли и сколько стоит.</span></p>
+        <div class="more"><span data-ro>controale</span><span data-ru>проверки</span><span data-ro>reconcilieri</span><span data-ru>сверки</span><span data-ro>butoane noi</span><span data-ru>новые кнопки</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<style>
-.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;background:var(--pn);border-radius:8px;padding:16px}
-.steps li b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sl);color:#fff;font-size:18px}
-.steps p{margin:0}.steps strong{display:block}
-</style>
-<section id="cum"><div class="w">
-<h2><span data-ro>Cum lucrăm</span><span data-ru>Как мы работаем</span></h2>
-<ol class="steps">
-<li><b>1</b><p><strong><span data-ro>Îmi spuneți ce faceți manual</span><span data-ru>Рассказываете, что делаете вручную</span></strong><span data-ro>Plus un fișier-exemplu: extras, XML din e-Factura sau Excel.</span><span data-ru>Плюс файл-пример: выписка, XML из e-Factura или Excel.</span></p></li>
-<li><b>2</b><p><strong><span data-ro>Analiză gratuită și preț fix</span><span data-ru>Бесплатный анализ и фиксированная цена</span></strong><span data-ro>Vă spun sincer dacă se poate și cât costă, înainte de orice lucru.</span><span data-ru>Честно скажу, можно ли и сколько стоит, до начала работы.</span></p></li>
-<li><b>3</b><p><strong><span data-ro>Lucrez pe o copie a bazei</span><span data-ru>Работаю на копии базы</span></strong><span data-ro>Prelucrări externe, fără să stric actualizările programului.</span><span data-ru>Внешние обработки, без вреда обновлениям программы.</span></p></li>
-<li><b>4</b><p><strong><span data-ro>Plătiți după ce vedeți că funcționează</span><span data-ru>Оплата после того, как всё заработало</span></strong><span data-ro>Pe datele dumneavoastră, nu pe un exemplu de prezentare.</span><span data-ru>На ваших данных, а не на демонстрационном примере.</span></p></li>
-</ol></div></section>
+<div class="perf top" aria-hidden="true"></div>
+<section class="sec dark" id="calcul">
+  <div class="w calc">
+    <div class="rv">
+      <h2><span data-ro>Cât vă costă tastatul?</span><span data-ru>Сколько стоит ручной ввод?</span></h2>
+      <p class="mut" style="margin:20px 0 40px;font-size:18px;max-width:30em"><span data-ro>Mutați cursoarele după firma dumneavoastră: salariul operatorului și ce parte din timp merge pe introducerea manuală.</span><span data-ru>Подвиньте ползунки под вашу фирму: зарплата оператора и какая часть времени уходит на ручной ввод.</span></p>
+      <div class="ctl">
+        <div class="rng">
+          <label for="sal"><span data-ro>Salariul operatorului, lei pe lună</span><span data-ru>Зарплата оператора, лей в месяц</span><output id="salo" for="sal">12 000</output></label>
+          <input type="range" id="sal" min="5000" max="30000" step="500" value="12000">
+        </div>
+        <div class="rng">
+          <label for="shr"><span data-ro>Timp pe introducere manuală</span><span data-ru>Время на ручной ввод</span><output id="shro" for="shr">40%</output></label>
+          <input type="range" id="shr" min="10" max="70" step="5" value="40">
+        </div>
+      </div>
+    </div>
+    <div class="res rv" aria-live="polite">
+      <div class="big"><span id="ry">57 600</span> <small>lei</small></div>
+      <p class="lbl"><span data-ro>pe an plătiți doar pentru tastat</span><span data-ru>в год вы платите только за ввод</span></p>
+      <dl>
+        <div><dt><span data-ro>Pe lună</span><span data-ru>В месяц</span></dt><dd><span id="rm">4 800</span> lei</dd></div>
+        <div><dt><span data-ro>Ore pe lună</span><span data-ru>Часов в месяц</span></dt><dd><span id="rh">64</span> h</dd></div>
+      </dl>
+      <a class="btn s" href="#contact"><span data-ro>Vreau să scap de tastat</span><span data-ru>Хочу избавиться от ввода</span><svg><use href="#i-arrow"/></svg></a>
+      <p class="lbl" style="font-size:13px;margin:16px 0 0;position:relative;z-index:1"><span data-ro>Calcul orientativ: 160 de ore de lucru pe lună.</span><span data-ru>Ориентировочно: 160 рабочих часов в месяц.</span></p>
+    </div>
+  </div>
+</section>
+<div class="perf bot" aria-hidden="true"></div>
 
-<style>
-details{border-bottom:1px solid var(--ln);padding:16px 0}
-summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:'+';color:var(--red);font-size:22px;line-height:1;transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mut);margin:10px 0 0;max-width:70ch}
-</style>
-<section id="intrebari"><div class="w">
-<h2><span data-ro>Întrebări frecvente</span><span data-ru>Частые вопросы</span></h2>
-<details><summary><span data-ro>Cât costă?</span><span data-ru>Сколько стоит?</span></summary><p><span data-ro>Prețurile sunt <a href="#preturi">în listă</a>. Prețul fix pentru lucrarea dumneavoastră îl stabilim după ce văd fișierul-exemplu, iar analiza e gratuită.</span><span data-ru>Цены — <a href="#preturi">в списке</a>. Фиксированную цену для вашей задачи называю, посмотрев файл-пример; анализ бесплатный.</span></p></details>
-<details><summary><span data-ro>Lucrați la distanță?</span><span data-ru>Работаете удалённо?</span></summary><p><span data-ro>Da, prin conectare la distanță, cu backup înainte de orice modificare.</span><span data-ru>Да, через удалённое подключение, с резервной копией перед любыми изменениями.</span></p></details>
-<details><summary><span data-ro>Merge pentru mai multe firme?</span><span data-ru>Подойдёт для нескольких фирм?</span></summary><p><span data-ro>Da. Dacă țineți contabilitatea la mai multe firme, aceeași soluție se instalează la fiecare.</span><span data-ru>Да. Если вы ведёте несколько фирм, одно решение устанавливается в каждую базу.</span></p></details>
-<details><summary><span data-ro>Ce se întâmplă la actualizarea 1C?</span><span data-ru>Что будет при обновлении 1С?</span></summary><p><span data-ro>Folosesc prelucrări externe, care nu modifică configurația, deci actualizările merg ca de obicei.</span><span data-ru>Я использую внешние обработки, которые не меняют конфигурацию, поэтому обновления проходят как обычно.</span></p></details>
-</div></section>
+<section class="sec" id="cum">
+  <div class="w">
+    <div class="sh rv">
+      <h2><span data-ro>Cum lucrăm</span><span data-ru>Как мы работаем</span></h2>
+      <p><span data-ro>Patru pași, iar plata vine abia la ultimul.</span><span data-ru>Четыре шага, и оплата только на последнем.</span></p>
+    </div>
+    <div class="steps" id="steps"><span class="ln" id="sline" aria-hidden="true"></span><ol class="stl">
+      <li class="step"><span class="n">1</span><div><h3><span data-ro>Îmi spuneți ce faceți manual</span><span data-ru>Рассказываете, что делаете вручную</span></h3><p><span data-ro>Plus un fișier-exemplu: extrasul din bancă, XML-ul din e-Factura, raportul din FiscalCloud sau Excelul pe care îl primiți.</span><span data-ru>Плюс файл-пример: выписка из банка, XML из e-Factura, отчёт из FiscalCloud или Excel, который вы получаете.</span></p></div></li>
+      <li class="step"><span class="n">2</span><div><h3><span data-ro>Analiză gratuită și preț fix</span><span data-ru>Бесплатный анализ и фиксированная цена</span></h3><p><span data-ro>Mă uit la programul dumneavoastră și vă spun sincer dacă se poate face și cât costă, înainte de orice lucru.</span><span data-ru>Смотрю вашу программу и честно говорю, можно ли это сделать и сколько стоит, до начала работы.</span></p></div></li>
+      <li class="step"><span class="n">3</span><div><h3><span data-ro>Lucrez pe o copie a bazei</span><span data-ru>Работаю на копии базы</span></h3><p><span data-ro>Prelucrări externe, care nu modifică configurația. Înainte de instalare se face copia de rezervă.</span><span data-ru>Внешние обработки, которые не меняют конфигурацию. Перед установкой делается резервная копия.</span></p></div></li>
+      <li class="step"><span class="n">4</span><div><h3><span data-ro>Plătiți după ce funcționează</span><span data-ru>Оплата после того, как заработало</span></h3><p><span data-ro>Testați pe datele dumneavoastră reale. Dacă ceva nu e cum trebuie, corectez fără cost.</span><span data-ru>Проверяете на своих реальных данных. Если что-то не так, исправляю бесплатно.</span></p></div></li>
+    </ol></div>
+  </div>
+</section>
 
-<style>
-#contact{background:var(--ink);color:var(--bg);border:0}
-#contact .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-#contact a{color:var(--bg)}#contact .btn{border-color:var(--bg)}
-.cl{list-style:none;padding:0;margin:0;font-size:18px;display:grid;gap:10px}
-footer{padding:20px 0;font-size:13px;color:var(--mut)}
-.fm{display:grid;gap:12px;background:color-mix(in srgb,var(--bg) 8%,transparent);border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:12px;padding:20px}
-.fm label{display:grid;gap:6px;font-weight:600;font-size:14px}
-.fm input,.fm textarea{font:16px Inter,sans-serif;padding:12px;border-radius:6px;border:1px solid transparent;background:var(--bg);color:var(--ink);width:100%}
-.fm input:focus,.fm textarea:focus{outline:3px solid var(--red);outline-offset:1px}
-.fm .bad{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
-.fm button{border:0;cursor:pointer;justify-content:center;font:600 16px Inter}
-.fm button[disabled]{opacity:.6}
-.hp{position:absolute;left:-9999px;width:1px;height:1px}
-.fs{margin:0;min-height:1.4em;font-size:15px}
-@media(max-width:760px){#contact .w{grid-template-columns:minmax(0,1fr)}.fm{padding:16px}.cl{font-size:16px}.cl li{overflow-wrap:anywhere}}
-</style>
-<section id="contact"><div class="w">
-<div><h2><span data-ro>Scrieți-mi ce faceți manual</span><span data-ru>Напишите, что делаете вручную</span></h2>
-<p><span data-ro>Răspund în aceeași zi, pe emailul pe care îl lăsați. Dacă aveți un fișier-exemplu, menționați-l și vi-l cer pe email.</span><span data-ru>Отвечаю в тот же день на указанный вами email. Если есть файл-пример — упомяните, и я попрошу его по почте.</span></p>
-<ul class="cl">
-<li><a href="mailto:automatizari1cmd@gmail.com">automatizari1cmd@gmail.com</a></li>
-<li><a href="https://www.facebook.com/Automatizari1C/"><span data-ro>Scrieți-ne pe Facebook</span><span data-ru>Напишите нам в Facebook</span></a></li>
-</ul></div>
-<form id="ff" class="fm" novalidate>
-<label><span data-ro>Numele sau firma</span><span data-ru>Имя или компания</span><input name="nume" autocomplete="name" maxlength="120"></label>
-<label><span data-ro>Email *</span><span data-ru>Email *</span><input name="email" type="email" required autocomplete="email" inputmode="email" maxlength="160"></label>
-<label><span data-ro>Ce faceți acum manual? *</span><span data-ru>Что сейчас делаете вручную? *</span><textarea name="mesaj" required rows="4" maxlength="3000"></textarea></label>
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn p" type="submit"><span data-ro>Trimite mesajul</span><span data-ru>Отправить</span></button>
-<p class="fs" id="fs" role="status"></p>
-</form>
-</div></section>
-<div class="mbar"><a class="btn p" href="#contact"><span data-ro>Scrieți mesaj</span><span data-ru>Написать</span></a><a class="btn" href="https://www.facebook.com/Automatizari1C/">Facebook</a></div>
-<footer><div class="w">© 2026 Automatizări 1C Moldova · Chișinău</div></footer>
+<section class="sec" id="preturi" style="padding-top:40px">
+  <div class="w">
+    <div class="sh rv">
+      <h2><span data-ro>Prețuri</span><span data-ru>Цены</span></h2>
+      <p><span data-ro>Prețul se fixează înainte de lucru și nu se schimbă pe parcurs. Prețurile fixe sunt pentru 1C: Contabilitate pentru Moldova 1.1; pentru alte configurații îl confirm după analiză.</span><span data-ru>Цена фиксируется до начала работы и не меняется. Фиксированные цены — для 1С: Бухгалтерия для Молдовы 1.1; для других конфигураций подтверждаю после анализа.</span></p>
+    </div>
+    <div class="prices" id="prices"></div>
+    <div class="pnote rv">
+      <svg viewBox="0 0 200 200" aria-hidden="true" style="color:#fff"><use href="#i-stamp"/><path d="M78 102l16 16 30-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b><span data-ro>Fără avans</span><span data-ru>Без предоплаты</span></b><p><span data-ro>Plătiți fiecare automatizare după ce o testați pe datele dumneavoastră și vedeți că funcționează corect.</span><span data-ru>Каждую автоматизацию вы оплачиваете после проверки на своих данных, когда видите, что всё работает.</span></p></div>
+      <a class="btn" href="#contact"><span data-ro>Cereți o evaluare</span><span data-ru>Запросить оценку</span></a>
+    </div>
+  </div>
+</section>
 
-<script>
-{
-const h=document.documentElement,ro=document.getElementById('bro'),ru=document.getElementById('bru');
-const set=l=>{h.classList.toggle('ru',l==='ru');h.lang=l;ro.setAttribute('aria-pressed',l==='ro');ru.setAttribute('aria-pressed',l==='ru');try{localStorage.setItem('lang',l)}catch(e){}};
-ro.onclick=()=>set('ro');ru.onclick=()=>set('ru');
-let s=null;try{s=localStorage.getItem('lang')}catch(e){}
-set(s||((navigator.language||'').startsWith('ru')?'ru':'ro'));
-}
+<section class="sec" id="intrebari" style="padding-top:40px">
+  <div class="w faq">
+    <div class="rv"><h2><span data-ro>Întrebări frecvente</span><span data-ru>Частые вопросы</span></h2></div>
+    <div class="qa rv" id="qa">
+      <div class="q"><button type="button" aria-expanded="false"><span><span data-ro>Cât costă?</span><span data-ru>Сколько стоит?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span data-ro>Prețurile orientative sunt în lista de mai sus. Prețul fix pentru lucrarea dumneavoastră îl stabilim după ce văd fișierul-exemplu, iar analiza e gratuită.</span><span data-ru>Ориентировочные цены — в списке выше. Фиксированную цену для вашей задачи называю, посмотрев файл-пример; анализ бесплатный.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false"><span><span data-ro>Lucrați la distanță?</span><span data-ru>Работаете удалённо?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span data-ro>Da, prin AnyDesk sau TeamViewer, în toată Moldova. Conexiunea o porniți și o opriți dumneavoastră, iar înainte de orice modificare se face copia de rezervă.</span><span data-ru>Да, через AnyDesk или TeamViewer, по всей Молдове. Подключение вы включаете и выключаете сами, а перед любым изменением делается резервная копия.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false"><span><span data-ro>Ce se întâmplă la actualizarea 1C?</span><span data-ru>Что будет при обновлении 1С?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span data-ro>Folosesc prelucrări externe, care nu modifică configurația, așa că actualizările merg ca înainte.</span><span data-ru>Я использую внешние обработки, которые не меняют конфигурацию, поэтому обновления ставятся как раньше.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false"><span><span data-ro>Merge pentru mai multe firme?</span><span data-ru>Подойдёт для нескольких фирм?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span data-ro>Da. Dacă țineți contabilitatea la mai multe firme, aceeași soluție se instalează la fiecare, cu reglajele firmei respective.</span><span data-ru>Да. Если вы ведёте несколько фирм, то же решение ставится в каждую, с её настройками.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false"><span><span data-ro>Am altă configurație decât cea standard</span><span data-ru>У меня не стандартная конфигурация</span></span><i aria-hidden="true"></i></button><div class="a"><p><span data-ro>Analizez configurația (de exemplu Бухгалтерия 3.0 sau soluțiile partenerilor 1C) și vă spun ce se poate face și la ce preț, înainte să începem.</span><span data-ru>Я анализирую конфигурацию (например, Бухгалтерию 3.0 или решения партнёров 1С) и до начала работы говорю, что можно сделать и по какой цене.</span></p></div></div>
+    </div>
+  </div>
+</section>
 
-{
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const $q=q=>document.querySelector(q),$=id=>document.getElementById(id);
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-// demo
-const scr=$q('#scr'),xl=$q('#xl'),rowsEl=$q('#rows'),pb=$q('#pb'),cnt=$q('.cnt'),win=$q('.win'),imp=$q('#imp');
-const D=[['01.12','Client A SRL','Încasare','Поступление','18 400,00'],['01.12','Furnizor B SRL','Plată','Платёж','-6 250,50'],['02.12','Comision bancar','Cheltuieli','Расходы','-35,00'],['03.12','Client C SRL','Încasare','Поступление','9 120,00'],['04.12','Salarii decembrie','Plată','Платёж','-42 600,00'],['05.12','Furnizor D SRL','Plată','Платёж','-3 480,00'],['05.12','Client E SRL','Încasare','Поступление','12 750,00'],['06.12','Impozit pe venit','Plată','Платёж','-5 210,00']];
-const mk=d=>{const r=document.createElement('div');r.className='r';const neg=d[4].startsWith('-');r.innerHTML=`<span>${d[0]}</span><span>${d[1]}</span><span class="doc"><span data-ro>${d[2]}</span><span data-ru>${d[3]}</span></span><span class="${neg?'m':''}">${d[4].replace('-','−')}</span>`;return r};
-let tm=[];const TT=(f,ms)=>tm.push(setTimeout(f,ms));
-const run=()=>{tm.forEach(clearTimeout);tm=[];scr.className='scr';xl.className='xl';win.classList.remove('hot');rowsEl.querySelectorAll('.r').forEach(r=>r.remove());pb.style.width='0';cnt.textContent='0';
- const rows=D.map(mk);
- if(rm){rows.forEach(r=>{r.classList.add('on');rowsEl.appendChild(r)});pb.style.width='100%';cnt.textContent='214';scr.classList.add('done');return}
- TT(()=>xl.classList.add('in1'),200);
- TT(()=>{xl.classList.add('in2')},1000);
- TT(()=>{scr.classList.add('over');win.classList.add('hot')},1500);
- TT(()=>{xl.className='xl in3';scr.classList.remove('over');scr.classList.add('load');win.classList.remove('hot');imp.classList.add('press')},2000);
- TT(()=>imp.classList.remove('press'),2250);
- const t0=2300,dur=2400;
- rows.forEach((r,k)=>TT(()=>{rowsEl.appendChild(r);requestAnimationFrame(()=>r.classList.add('on','new'));setTimeout(()=>r.classList.remove('new'),900)},t0+k*dur/rows.length));
- TT(()=>{const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/dur);cnt.textContent=Math.round(214*k);pb.style.width=k*100+'%';if(k<1)requestAnimationFrame(st);else{scr.classList.add('done');TT(run,4000)}};requestAnimationFrame(st)},t0);
-};
-const dio=new IntersectionObserver(es=>{if(es[0].isIntersecting){run();dio.disconnect()}},{threshold:.35});dio.observe(scr);
-// pie
-const C=2*Math.PI*80,pv=$q('#pv');
-const pieReset=()=>{document.querySelectorAll('#pie .sg').forEach(c=>{c.style.transition='none';c.style.strokeDasharray=`0 ${C}`;c.getBoundingClientRect();c.style.transition=''});pv.textContent='0'};
-const pie=()=>{document.querySelectorAll('#pie .sg').forEach(c=>{const v=+c.dataset.v,o=+(c.dataset.o||0);c.style.strokeDashoffset=-(o/100)*C;c.style.strokeDasharray=`${v/100*C-1.5} ${C}`});
- const goal=4800;if(rm){pv.textContent='4 800';return}const s0=performance.now();const st=t=>{const k=Math.min(1,(t-s0)/1400),e=1-Math.pow(1-k,3);pv.textContent=Math.round(goal*e/10)*10>=1000?(Math.round(goal*e/10)*10).toLocaleString('ro-RO').replace(/\./g,' '):Math.round(goal*e/10)*10;if(k<1)requestAnimationFrame(st);else setTimeout(()=>{pieReset();setTimeout(pie,400)},10000)};requestAnimationFrame(st)};
-document.querySelectorAll('#pie .sg').forEach(c=>{c.style.strokeDashoffset=-((+(c.dataset.o||0))/100)*C});
-const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(pie,150);pio.disconnect()}},{threshold:.45});pio.observe($q('#pie'));
-// form
-const f=$('ff'),st=$('fs'),ru=()=>document.documentElement.classList.contains('ru');
-const T={req:['Completați emailul și mesajul.','Заполните email и сообщение.'],mail:['Verificați adresa de email.','Проверьте адрес email.'],send:['Se trimite…','Отправляется…'],ok:['Mulțumesc! Mesajul a ajuns. Vă răspund pe email în aceeași zi.','Спасибо! Сообщение получено. Отвечу на email в тот же день.'],err:['Nu s-a trimis. Scrieți-ne direct la automatizari1cmd@gmail.com sau pe Facebook.','Не отправилось. Напишите на automatizari1cmd@gmail.com или в Facebook.']};
-const t=k=>T[k][ru()?1:0];
-f.addEventListener('submit',async e=>{e.preventDefault();
- const em=f.email,ms=f.mesaj;[em,ms].forEach(x=>x.classList.remove('bad'));
- if(!ms.value.trim()||!em.value.trim()){[em,ms].forEach(x=>{if(!x.value.trim())x.classList.add('bad')});st.textContent=t('req');return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){em.classList.add('bad');st.textContent=t('mail');return}
- if(f._honey.value)return;
- const btn=f.querySelector('button');btn.disabled=true;st.textContent=t('send');
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
- try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({access_key:'354663d2-324e-46b1-b1c2-480ac1022d91',subject:'Mesaj nou de pe site — Automatizări 1C',from_name:'Site Automatizări 1C',name:f.nume.value.trim()||'(fără nume)',email:em.value.trim(),message:ms.value.trim(),limba:ru()?'RU':'RO',botcheck:''})});
-  const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.success){f.reset();st.textContent=t('ok')}else throw 0}
- catch(_){st.textContent=t('err')}
- clearTimeout(to);btn.disabled=false});
+<div class="perf top" aria-hidden="true"></div>
+<section class="sec dark" id="contact">
+  <div class="w ct">
+    <div class="rv">
+      <h2><span data-ro>Scrieți-mi ce faceți manual</span><span data-ru>Напишите, что делаете вручную</span></h2>
+      <p class="mut"><span data-ro>Răspund în aceeași zi. Dacă aveți un fișier-exemplu, menționați-l și vi-l cer pe email.</span><span data-ru>Отвечаю в тот же день. Если есть файл-пример, упомяните его, и я попрошу его по email.</span></p>
+      <ul class="cl">
+        <li><a href="mailto:automatizari1cmd@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>automatizari1cmd@gmail.com</span></a></li>
+        <li><a href="https://www.facebook.com/Automatizari1C/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1 4.5A9 9 0 0 1 21 12z"/><path d="M8 12h8M8 15.5h5"/></svg><span><span data-ro>Mesaj pe Facebook</span><span data-ru>Сообщение в Facebook</span></span></a></li>
+      </ul>
+    </div>
+    <form class="fm rv" id="ff" novalidate>
+      <div class="fld"><input id="f-n" name="nume" autocomplete="name" maxlength="120" placeholder=" "><label for="f-n"><span data-ro>Numele sau firma</span><span data-ru>Имя или компания</span></label></div>
+      <div class="fld"><input id="f-e" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="160" placeholder=" "><label for="f-e">Email *</label><p class="er"><span data-ro>Scrieți o adresă de email corectă.</span><span data-ru>Укажите правильный адрес email.</span></p></div>
+      <div class="fld"><textarea id="f-m" name="mesaj" required rows="4" maxlength="3000" placeholder=" "></textarea><label for="f-m"><span data-ro>Ce faceți acum manual? *</span><span data-ru>Что сейчас делаете вручную? *</span></label><p class="er"><span data-ro>Scrieți câteva cuvinte despre ce vreți să automatizați.</span><span data-ru>Напишите пару слов о том, что хотите автоматизировать.</span></p></div>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn s" type="submit"><span class="sp" aria-hidden="true"></span><span data-ro>Trimite mesajul</span><span data-ru>Отправить сообщение</span></button>
+      <p class="fs" id="fs" role="status"></p>
+      <div class="done" aria-hidden="true">
+        <svg class="stamp" viewBox="0 0 200 200"><use href="#i-stamp"/><text x="100" y="108" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="18" fill="currentColor" data-ro>TRIMIS</text><text x="100" y="108" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="11.5" fill="currentColor" data-ru>ОТПРАВЛЕНО</text></svg>
+        <b><span data-ro>Mulțumesc, mesajul a ajuns.</span><span data-ru>Спасибо, сообщение получено.</span></b>
+        <p class="mut" style="color:var(--ink2)"><span data-ro>Vă răspund astăzi pe email.</span><span data-ru>Отвечу сегодня по email.</span></p>
+        <button type="button" class="btn o" id="again"><span data-ro>Scrieți încă un mesaj</span><span data-ru>Написать ещё</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
 
-}
-</script>
+<footer><div class="w"><span>© 2026 Automatizări 1C Moldova · Chișinău</span><a href="#top"><span data-ro>Înapoi sus</span><span data-ru>Наверх</span></a></div></footer>
+
+<div class="mbar" id="mbar"><a class="btn s" href="#contact"><span data-ro>Scrieți-mi</span><span data-ru>Написать</span></a><a class="btn" href="#preturi"><span data-ro>Prețuri</span><span data-ru>Цены</span></a></div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
