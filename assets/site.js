@@ -142,25 +142,59 @@ const D = [['01.12', 'Lumina Prim SRL', '18 400,00'], ['01.12', 'Agro-Nord SA', 
 const feed = $('#feed');
 feed.innerHTML = `<div class="ph"><span>EXTRAS / ВЫПИСКА</span><span>12.2026</span></div>` + D.concat(D).map(d => `<div class="pl"><span>${d[0]}</span><span>${d[1]}</span><span class="${d[2][0] === '-' ? 'm' : ''}">${d[2]}</span></div>`).join('');
 const rows = $('#rows'), empty = $('#empty'), cnt = $('#cnt'), ibtn = $('#ibtn'), stamp = $('#stamp');
-let timers = [], running = false;
-const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+const scene = $('#scene'), file = $('#file'), cur = $('#cur'), drop = $('#drop'), win = $('#win');
+const build = d => { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<span>${d[0]}</span><span>${d[1]}</span><span class="${d[2][0] === '-' ? 'm' : ''}">${d[2]}</span>`; return r };
+const reset = () => { $$('.row', rows).forEach(r => r.remove()); empty.style.opacity = 1; cnt.textContent = '0'; stamp.classList.remove('on'); win.classList.remove('hot'); drop.classList.remove('on') };
+const finalState = () => { reset(); empty.style.opacity = 0; D.slice(0, 9).forEach(d => rows.appendChild(build(d))); cnt.textContent = '214'; stamp.classList.add('on') };
+// poziția centrului unui element, relativ la scenă
+const at = (el, dx = 0, dy = 0) => { const s = scene.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left + r.width / 2 + dx, y: r.top - s.top + r.height / 2 + dy } };
+let tl = null, visible = false;
 const demo = () => {
-  timers.forEach(clearTimeout); timers = [];
-  $$('.row', rows).forEach(r => r.remove()); empty.style.opacity = 1; cnt.textContent = '0'; stamp.classList.remove('on');
-  const build = d => { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<span>${d[0]}</span><span>${d[1]}</span><span class="${d[2][0] === '-' ? 'm' : ''}">${d[2]}</span>`; return r };
-  if (RM) { empty.style.opacity = 0; D.slice(0, 9).forEach(d => rows.appendChild(build(d))); cnt.textContent = '214'; stamp.classList.add('on'); return }
-  later(() => { ibtn.classList.add('pr'); later(() => ibtn.classList.remove('pr'), 220) }, 700);
-  later(() => { empty.style.opacity = 0 }, 900);
-  D.slice(0, 9).forEach((d, i) => later(() => { const r = build(d); r.classList.add('nw'); rows.prepend(r); if (rows.children.length > 10) rows.lastElementChild.remove() }, 1000 + i * 260));
-  later(() => { const s0 = performance.now(); const st = n => { const k = Math.min(1, (n - s0) / 2300); cnt.textContent = Math.round(214 * k); if (k < 1) requestAnimationFrame(st) }; requestAnimationFrame(st) }, 1000);
-  later(() => stamp.classList.add('on'), 3500);
-  later(demo, 8200);
+  if (tl) tl.kill();
+  reset();
+  if (RM || !window.gsap) { finalState(); return }
+  const sw = scene.clientWidth, fw = file.offsetWidth, fh = file.offsetHeight;
+  const fStart = { x: sw - fw - 4, y: -8 };                      // fișierul apare sus, în dreapta
+  const fGrab = { x: fStart.x + fw * .35, y: fStart.y + fh * .6 }; // punctul unde îl „apucă” cursorul
+  const dropPt = at(rows, 0, 10), btn = at(ibtn, 6, 4);
+  const cnt0 = { v: 0 };
+  tl = gsap.timeline({ onComplete: () => { if (visible) demo() } });
+  tl.set(file, { x: fStart.x, y: fStart.y - 24, opacity: 0, scale: 1, rotate: 4 })
+    .set(cur, { x: sw + 30, y: fStart.y + 160, opacity: 1, scale: 1 })
+    // 1. apare fișierul exportat din bancă
+    .to(file, { y: fStart.y, opacity: 1, rotate: -3, duration: .6, ease: 'back.out(1.6)' }, .3)
+    // 2. cursorul vine și îl apucă
+    .to(cur, { x: fGrab.x, y: fGrab.y, duration: .8, ease: 'power3.inOut' }, .6)
+    .to(cur, { scale: .82, duration: .12 }, '>')
+    .to(file, { scale: 1.06, rotate: 0, duration: .15 }, '<')
+    // 3. îl trage în fereastra 1C
+    .to(file, { x: dropPt.x - fw * .35, y: dropPt.y - fh * .6, duration: 1.3, ease: 'power2.inOut' }, '>.05')
+    .to(cur, { x: dropPt.x, y: dropPt.y, duration: 1.3, ease: 'power2.inOut' }, '<')
+    .call(() => { win.classList.add('hot'); drop.classList.add('on') }, null, '<.75')
+    // 4. îl lasă: fișierul intră în listă
+    .to(cur, { scale: 1, duration: .12 }, '>.45')
+    .to(file, { scale: .35, opacity: 0, duration: .35, ease: 'power2.in' }, '<')
+    .call(() => { win.classList.remove('hot'); drop.classList.remove('on') }, null, '>-.05')
+    // 5. apasă „Import extras”
+    .to(cur, { x: btn.x, y: btn.y, duration: .7, ease: 'power3.inOut' }, '>.1')
+    .to(cur, { scale: .82, duration: .1 }, '>')
+    .call(() => { ibtn.classList.add('pr'); empty.style.opacity = 0 }, null, '<')
+    .to(cur, { scale: 1, duration: .12 }, '>.05')
+    .call(() => { ibtn.classList.remove('pr'); empty.style.opacity = 0 }, null, '<')
+    // 6. rândurile se completează, contorul urcă
+    .to(cnt0, { v: 214, duration: 2.3, ease: 'power1.inOut', onUpdate: () => cnt.textContent = Math.round(cnt0.v) }, '>')
+    .to(cur, { x: '+=40', y: '+=70', opacity: 0, duration: .6, ease: 'power2.in' }, '<.2');
+  const tRows = tl.duration() - 2.3;
+  D.slice(0, 9).forEach((d, i) => tl.call(() => { const r = build(d); r.classList.add('nw'); rows.prepend(r) }, null, tRows + i * .25));
+  // 7. ștampila, apoi pauză și se reia
+  tl.call(() => stamp.classList.add('on'), null, tRows + 2.5).to({}, { duration: 3.2 });
+  if (!visible) tl.pause();
 };
-const sceneIO = new IntersectionObserver(es => {
-  const v = es[0].isIntersecting;
-  if (v && !running) { running = true; demo() } else if (!v && running) { running = false; timers.forEach(clearTimeout); timers = [] }
-}, { threshold: .25 });
-sceneIO.observe($('#scene'));
+new IntersectionObserver(es => {
+  visible = es[0].isIntersecting;
+  if (!tl) { if (visible) demo() } else visible ? tl.resume() : tl.pause();
+}, { threshold: .25 }).observe(scene);
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (tl) demo() }, 300) });
 
 /* ---------- GSAP: intrare, scroll ---------- */
 const boot = () => {
@@ -179,8 +213,6 @@ const boot = () => {
       .from('#paper', { y: 120, rotate: -14, opacity: 0, duration: 1.3 }, .15)
       .from('#win', { y: 80, opacity: 0, scale: .94, duration: 1.2 }, .35);
 
-    // hârtia continuă „curge” spre 1C la scroll
-    gsap.to('#feed', { yPercent: -45, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
     if (desk) {
       // paralaxa merge prin variabile CSS (translate/rotate), separat de transform-ul animației de intrare,
       // ca la revenirea sus elementele să ajungă exact în poziția lor

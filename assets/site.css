@@ -324,3 +324,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--paper)}
   .js .rv{opacity:1;transform:none}
 }
 footer .seo{flex-basis:100%;max-width:70em;font-size:13px;line-height:1.6;margin:0 0 18px;color:#7E978C}
+
+/* fișierul și cursorul din demonstrație */
+.file{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;border-radius:12px;background:#fff;box-shadow:0 18px 40px -14px rgba(15,42,35,.45),0 0 0 1px var(--rule);opacity:0;will-change:transform,opacity;white-space:nowrap}
+.file b{display:grid;place-items:center;width:34px;height:40px;border-radius:6px;background:var(--ink);color:var(--onec);font:700 10px Unbounded;letter-spacing:.02em}
+.file>span{display:grid;font-weight:600;font-size:13px;line-height:1.25}
+.file small{font-weight:500;font-size:11.5px;color:var(--ink2)}
+.cur{position:absolute;left:0;top:0;z-index:6;width:28px;height:28px;margin:-3px 0 0 -4px;opacity:0;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(15,42,35,.35));transform-origin:20% 10%;will-change:transform}
+.win{transition:box-shadow .3s,transform .3s}
+.win.hot{box-shadow:0 0 0 3px #2E8B57,0 40px 80px -36px rgba(46,139,87,.6)}
+.win .drop{position:absolute;inset:8px;z-index:2;margin:0;display:grid;place-items:center;border:2px dashed #2E8B57;border-radius:10px;background:rgba(232,245,234,.92);color:#226B43;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s}
+.win .drop.on{opacity:1}
+.win .empty{transition:opacity .3s}
+@media(max-width:640px){.paper .ph{font-size:9.5px;white-space:nowrap;gap:8px}.file{padding:7px 10px 7px 7px;gap:8px}.file b{width:28px;height:34px}.file>span{font-size:12px}}
