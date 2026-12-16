@@ -7,14 +7,15 @@ const isRu = () => root.classList.contains('ru');
 const fmt = n => Math.round(n).toLocaleString('ru-RU').replace(/ |,/g, ' ');
 
 /* ---------- limba ---------- */
-const setLang = l => {
-  root.classList.toggle('ru', l === 'ru'); root.lang = l;
-  $$('.lng button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
-  try { localStorage.setItem('lang', l) } catch (e) {}
-  if (window.ScrollTrigger) ScrollTrigger.refresh();
-};
-$$('.lng button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
-setLang(isRu() ? 'ru' : 'ro');
+// fiecare limbă are pagina ei (/ și /ru/), ca Google să le indexeze separat
+const pageLang = isRu() ? 'ru' : 'ro';
+$$('.lng button').forEach(b => {
+  b.setAttribute('aria-pressed', b.dataset.l === pageLang);
+  b.addEventListener('click', () => {
+    try { localStorage.setItem('lang', b.dataset.l) } catch (e) {}
+    if (b.dataset.l !== pageLang) location.href = (b.dataset.l === 'ru' ? '/ru/' : '/') + location.hash;
+  });
+});
 
 /* ---------- antet, progres, meniu mobil ---------- */
 const hd = $('#hd'), prog = $('#prog'), mbar = $('#mbar');
@@ -39,7 +40,7 @@ const navLinks = $$('.nav a');
 const secIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
-['servicii', 'calcul', 'cum', 'preturi', 'intrebari', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) secIO.observe(el) });
+['top', 'servicii', 'calcul', 'cum', 'preturi', 'intrebari', 'contact'].forEach(id => { const el = document.getElementById(id); if (el) secIO.observe(el) });
 
 /* ---------- prețuri (o singură sursă de date) ---------- */
 const P = [
@@ -69,6 +70,10 @@ const L = (ro, ru) => `<span data-ro>${ro}</span><span data-ru>${ru}</span>`;
 const price = (k, v) => k === 'est' ? `<span class="est">${L('la estimare', 'по оценке')}</span>`
   : `${k === 'de' ? `<small>${L('de la', 'от')}</small> ` : ''}<b>${fmt(v)}</b>&nbsp;<small>${k === 'luna' ? L('lei / lună', 'лей / мес.') : L('lei', 'лей')}</small>`;
 $('#prices').innerHTML = P.map(([ro, ru, ic, it], i) => `<div class="pg rv"${i === P.length - 1 ? ' style="grid-column:1/-1"' : ''}><h3>${L(ro, ru)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg></h3><dl>${it.map(([a, b, k, v]) => `<div class="pr"><dt>${L(a, b)}</dt><dd>${price(k, v)}</dd></div>`).join('')}</dl></div>`).join('');
+
+/* ---------- banda: conținut dublat pentru buclă continuă, oprită când nu se vede ---------- */
+const tape = $('#tape'); tape.innerHTML += tape.innerHTML;
+new IntersectionObserver(es => $('.tape').classList.toggle('off', !es[0].isIntersecting)).observe($('.tape'));
 
 /* ---------- carduri: lumina urmează cursorul ---------- */
 $$('.card').forEach(c => c.addEventListener('pointermove', e => {
@@ -177,8 +182,10 @@ const boot = () => {
     // hârtia continuă „curge” spre 1C la scroll
     gsap.to('#feed', { yPercent: -45, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
     if (desk) {
-      gsap.to('#paper', { y: -60, rotate: -2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
-      gsap.to('#win', { y: 40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+      // paralaxa merge prin variabile CSS (translate/rotate), separat de transform-ul animației de intrare,
+      // ca la revenirea sus elementele să ajungă exact în poziția lor
+      gsap.to('#paper', { '--py': '-60px', '--pr': '4deg', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
+      gsap.to('#win', { '--py': '24px', ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .6 } });
     }
     // banda se înclină cu viteza de scroll
     gsap.to('.tape', { rotate: -3, ease: 'none', scrollTrigger: { trigger: '.tape', start: 'top bottom', end: 'bottom top', scrub: true } });

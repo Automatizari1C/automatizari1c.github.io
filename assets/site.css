@@ -92,6 +92,7 @@ p{margin:0}
   repeating-linear-gradient(to bottom,var(--bar) 0 28px,#fff 28px 56px);box-shadow:0 30px 60px -30px rgba(15,42,35,.45),0 0 0 1px var(--rule);transform:rotate(-6deg);padding:20px 30px;overflow:hidden}
 .paper::before,.paper::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 14px,var(--paper) 4.5px,transparent 5px) 0 0/18px 28px,#fff}
 .paper::before{left:0;border-right:1px dashed var(--rule)}.paper::after{right:0;border-left:1px dashed var(--rule)}
+.paper,.win{--py:0px;--pr:0deg;translate:0 var(--py);rotate:var(--pr);will-change:transform,translate}
 .paper .feed{will-change:transform}
 .paper .pl{display:grid;grid-template-columns:48px 1fr auto;gap:8px;height:28px;align-items:center;font:500 12px/1 Onest;font-variant-numeric:tabular-nums;color:#2d4a40;white-space:nowrap}
 .paper .pl span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
@@ -117,17 +118,18 @@ p{margin:0}
 .win .row.nw{animation:nw 1.2s ease}
 @keyframes nw{from{background:#E3F2E4}to{background:transparent}}
 .win .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);font-size:14px}
-.stamp{position:absolute;right:6%;top:4%;width:170px;height:170px;color:var(--stamp);opacity:0;transform:scale(2.4) rotate(-28deg);pointer-events:none;mix-blend-mode:multiply;filter:url(#rough)}
+.stamp{position:absolute;right:6%;top:4%;width:170px;height:170px;color:var(--stamp);opacity:0;transform:scale(2.4) rotate(-28deg);pointer-events:none;filter:url(#rough)}
 .stamp.on{animation:thump .55s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes thump{0%{opacity:0;transform:scale(2.4) rotate(-28deg)}60%{opacity:.92;transform:scale(.94) rotate(-12deg)}100%{opacity:.88;transform:scale(1) rotate(-12deg)}}
-.scene .cap{position:absolute;left:0;bottom:-26px;font-size:13px;color:var(--ink2)}
+.scene .cap{position:absolute;left:0;bottom:-48px;font-size:13px;color:var(--ink2)}
 
 /* bandă */
 .tape{background:var(--ink);color:var(--paper);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -20px;position:relative;z-index:2}
-.tape .tr{display:flex;gap:44px;width:max-content;animation:tape 38s linear infinite;font:600 18px Unbounded;white-space:nowrap}
+.tape .tr{display:flex;gap:44px;width:max-content;animation:tape 38s linear infinite;will-change:transform;font:600 18px Unbounded;white-space:nowrap}
 .tape .tr span{display:flex;align-items:center;gap:44px}
 .tape .tr span::after{content:"";width:9px;height:9px;border-radius:2px;background:var(--onec);transform:rotate(45deg)}
 @keyframes tape{to{transform:translateX(-50%)}}
+.tape.off .tr{animation-play-state:paused}
 
 /* secțiuni */
 .sec{padding:130px 0;position:relative}
@@ -321,3 +323,4 @@ footer a{text-decoration:none}footer a:hover{color:var(--paper)}
   .tape .tr{animation:none}
   .js .rv{opacity:1;transform:none}
 }
+footer .seo{flex-basis:100%;max-width:70em;font-size:13px;line-height:1.6;margin:0 0 18px;color:#7E978C}
