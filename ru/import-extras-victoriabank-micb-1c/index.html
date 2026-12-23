@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru" class="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Загрузка выписок Victoriabank, MICB и других банков в 1С | Automatizări 1C Moldova</title>
+<meta name="description" content="Загрузка в 1С:Бухгалтерия выписок Victoriabank, Moldindconbank (MICB), OTP и других банков по файлу вашего банка. От 2 000 лей.">
+<meta name="theme-color" content="#0F2A23">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://automatizari1c.github.io/ru/import-extras-victoriabank-micb-1c/">
+<link rel="alternate" hreflang="ro" href="https://automatizari1c.github.io/import-extras-victoriabank-micb-1c/">
+<link rel="alternate" hreflang="ru" href="https://automatizari1c.github.io/ru/import-extras-victoriabank-micb-1c/">
+<link rel="alternate" hreflang="x-default" href="https://automatizari1c.github.io/import-extras-victoriabank-micb-1c/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://automatizari1c.github.io/ru/import-extras-victoriabank-micb-1c/">
+<meta property="og:title" content="Загрузка выписок Victoriabank, MICB и других банков в 1С"><meta property="og:description" content="Загрузка в 1С:Бухгалтерия выписок Victoriabank, Moldindconbank (MICB), OTP и других банков по файлу вашего банка. От 2 000 лей.">
+<meta property="og:image" content="https://automatizari1c.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Загрузка выписок Victoriabank, MICB и других банков в 1С", "description": "Загрузка в 1С:Бухгалтерия выписок Victoriabank, Moldindconbank (MICB), OTP и других банков по файлу вашего банка. От 2 000 лей.", "url": "https://automatizari1c.github.io/ru/import-extras-victoriabank-micb-1c/", "areaServed": {"@type": "Country", "name": "Moldova"}, "provider": {"@id": "https://automatizari1c.github.io/#biz", "@type": "ProfessionalService", "name": "Automatizări 1C Moldova", "url": "https://automatizari1c.github.io/", "email": "automatizari1cmd@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "MDL", "price": "2000"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://automatizari1c.github.io/ru/"}, {"@type": "ListItem", "position": 2, "name": "Выписки других банков", "item": "https://automatizari1c.github.io/ru/import-extras-victoriabank-micb-1c/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Какой формат файла лучше?", "acceptedAnswer": {"@type": "Answer", "text": "DBF, XML и Excel надёжнее всего, потому что данные разложены по колонкам. PDF — последний вариант: он читается хуже и может давать ошибки."}}, {"@type": "Question", "name": "У нас счета в трёх банках. Нужны три загрузки?", "acceptedAnswer": {"@type": "Answer", "text": "Да, по одной на каждый формат, но открываются они в 1С из одного места."}}, {"@type": "Question", "name": "Что если банк изменит формат?", "acceptedAnswer": {"@type": "Answer", "text": "Присылаете новый файл, и я адаптирую загрузку. Небольшое изменение входит в срочную помощь, 600 лей."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261223">
+</head>
+<body>
+<a class="sr" href="#main">Перейти к содержанию</a>
+
+<header class="hd" id="hd">
+  <div class="w">
+    <a class="logo" href="/ru/" aria-label="Automatizări 1C Moldova"><i>1C</i><span>Automatizări 1C</span></a>
+    <nav class="nav" aria-label="Meniu">
+      <a href="/ru/#servicii"><span>Услуги</span></a>
+      <a href="/ru/#calcul"><span>Калькулятор</span></a>
+      <a href="/ru/#cum"><span>Как работаем</span></a>
+      <a href="/ru/#preturi"><span>Цены</span></a>
+      <a href="/ru/#intrebari"><span>Вопросы</span></a>
+    </nav>
+    <div class="lng" role="group" aria-label="Limba / Язык"><a href="/import-extras-victoriabank-micb-1c/" hreflang="ro" lang="ro">RO</a><a href="/ru/import-extras-victoriabank-micb-1c/" hreflang="ru" lang="ru" aria-current="true">RU</a></div>
+    <a class="btn s cta-h" href="/ru/#contact"><span>Написать</span></a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnu"><span></span><span></span><b class="sr">Meniu</b></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="mnu" id="mnu" aria-label="Meniu mobil">
+  <a href="/ru/#servicii"><span>Услуги</span></a>
+  <a href="/ru/#calcul"><span>Калькулятор</span></a>
+  <a href="/ru/#cum"><span>Как работаем</span></a>
+  <a href="/ru/#preturi"><span>Цены</span></a>
+  <a href="/ru/#intrebari"><span>Вопросы</span></a>
+  <a class="btn" href="/ru/#contact"><span>Написать</span></a>
+</nav>
+<main id="main" class="svc">
+<div class="top"><div class="w">
+  <nav class="cr" aria-label="Навигация"><a href="/ru/">Главная</a> <span aria-hidden="true">/</span> <span>Выписки других банков</span></nav>
+  <h1>Загрузка выписок Victoriabank, MICB и других банков в 1С</h1>
+  <p class="lead">Каждый банк выгружает выписку по-своему. Вы присылаете файл-пример, и загрузка делается именно под него.</p>
+</div></div>
+<div class="w cols">
+  <article>
+<section><h2>Почему важен файл-пример</h2><p>Victoriabank, Moldindconbank, OTP Bank и другие банки используют разные колонки, коды и форматы: DBF, XML, Excel, CSV или TXT. Даже в одном банке выписка по счёту и по карте может выглядеть по-разному.</p><p>По файлу сразу видно, есть ли IDNO контрагента, как отмечены комиссии и чем платежи отличаются от поступлений. Только после этого я называю окончательную цену.</p></section>
+<section><h2>Что вы получаете</h2><ul><li><span>Кнопку в документе «Выписка банка» для вашего банка.</span></li><li><span>Поиск контрагента по IDNO или IBAN, в зависимости от того, что банк пишет в файле.</span></li><li><span>Комиссии и переводы между своими счетами отдельно от обычных платежей.</span></li><li><span>Итоговое сообщение и непроведённые документы, чтобы вы сначала проверили.</span></li></ul></section>
+<section><h2>С чего начать</h2><ol><li><span>Скачайте из интернет-банкинга выписку за несколько дней в форматах, которые предлагает банк.</span></li><li><span>Пришлите её на email. Суммы и названия можно заменить, важна структура.</span></li><li><span>Отвечу, можно ли это сделать, сколько стоит и за какой срок.</span></li><li><span>Проверяете на реальных выписках и платите, когда видите, что всё верно.</span></li></ol></section>
+<section><h2>Вопросы</h2><div class="dt"><details><summary>Какой формат файла лучше?</summary><p>DBF, XML и Excel надёжнее всего, потому что данные разложены по колонкам. PDF — последний вариант: он читается хуже и может давать ошибки.</p></details><details><summary>У нас счета в трёх банках. Нужны три загрузки?</summary><p>Да, по одной на каждый формат, но открываются они в 1С из одного места.</p></details><details><summary>Что если банк изменит формат?</summary><p>Присылаете новый файл, и я адаптирую загрузку. Небольшое изменение входит в срочную помощь, 600 лей.</p></details></div></section>
+  </article>
+  <aside><div class="tag"><dl><div><dt>Выписка другого банка</dt><dd>от 2&nbsp;000&nbsp;лей</dd></div><div><dt>Каждая следующая фирма</dt><dd>1&nbsp;000&nbsp;лей</dd></div><div><dt>Анализ файла</dt><dd>бесплатно</dd></div></dl>
+    <a class="btn s" href="/ru/#contact">Написать мне</a><a class="lk" href="/ru/#preturi">Все цены</a></div></aside>
+</div>
+<div class="w"><div class="fin"><div><h2>Пришлите файл-пример и узнайте точную цену</h2><p>Анализ бесплатный, предоплаты нет. Платите после проверки на своих данных, когда видите, что всё работает верно.</p></div><div class="fa"><a class="btn" href="/ru/#contact">Написать мне</a><p>или на email <a href="mailto:automatizari1cmd@gmail.com?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%3A%20%D0%92%D1%8B%D0%BF%D0%B8%D1%81%D0%BA%D0%B8%20%D0%B4%D1%80%D1%83%D0%B3%D0%B8%D1%85%20%D0%B1%D0%B0%D0%BD%D0%BA%D0%BE%D0%B2">automatizari1cmd@gmail.com</a></p></div></div>
+<section class="alte"><h2>Другие услуги</h2><div><a href="/ru/import-extras-maib-1c/"><b>Выписка MAIB в 1С</b><span>1 800 лей</span></a><a href="/ru/import-e-factura-1c/"><b>e-Factura в 1С</b><span>1 600 лей</span></a><a href="/ru/ials21-1c/"><b>IALS21 из 1С</b><span>2 500 лей</span></a><a href="/ru/curs-bnm-1c/"><b>Курс НБМ в 1С</b><span>600 лей</span></a></div></section></div>
+</main>
+<footer><div class="w"><nav class="fnav" aria-label="Услуги"><a href="/ru/import-extras-maib-1c/">Выписка MAIB в 1С</a><a href="/ru/import-extras-victoriabank-micb-1c/">Выписки других банков</a><a href="/ru/import-e-factura-1c/">e-Factura в 1С</a><a href="/ru/ials21-1c/">IALS21 из 1С</a><a href="/ru/curs-bnm-1c/">Курс НБМ в 1С</a></nav><p class="seo"><span>Программист 1С в Кишинёве и по всей Молдове: автоматизация 1С:Бухгалтерия для Молдовы, загрузка банковских выписок MAIB, Victoriabank, MICB и OTP, загрузка счетов из e-Factura, выручка из FiscalCloud, отчёты для ГНС из 1С (IALS21), загрузка из Excel, поддержка и доработка 1С на заказ для бухгалтеров и фирм.</span></p><span>© 2026 Automatizări 1C Moldova · Chișinău</span><a href="#top"><span>Наверх</span></a></div></footer>
+<script src="/assets/pagina.js?v=20261223" defer></script>
+</body>
+</html>
