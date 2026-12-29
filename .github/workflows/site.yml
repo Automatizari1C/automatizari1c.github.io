@@ -1,0 +1,24 @@
+# La fiecare publicare: verifică linkurile, sitemap-ul și fluxurile, apoi anunță motoarele de căutare (IndexNow: Bing, Yandex) ce pagini s-au schimbat.
+name: Site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TZ: Europe/Chisinau
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 .github/verifica.py
+      - name: Anunta motoarele de cautare
+        run: sleep 100 && python3 .github/verifica.py --anunta

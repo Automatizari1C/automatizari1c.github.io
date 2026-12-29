@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">
+<title>Новости для бухгалтеров, которые работают в 1С</title><id>https://automatizari1c.github.io/ru/noutati/</id><link href="https://automatizari1c.github.io/ru/noutati/"/><link rel="self" type="application/atom+xml" href="https://automatizari1c.github.io/ru/noutati/feed.xml"/><updated>2026-12-29T08:00:00+02:00</updated>
+<author><name>Automatizări 1C Moldova</name></author>
+<entry><title>Платежи в бюджет в 2026 году: последний день – среда, 30 декабря</title><id>https://automatizari1c.github.io/ru/noutati/plati-buget-30-decembrie-2026/</id><link href="https://automatizari1c.github.io/ru/noutati/plati-buget-30-decembrie-2026/"/><updated>2026-12-29T08:00:00+02:00</updated><summary>Налоговая служба сообщает, что 30 декабря пройдут последние поступления и платежи в бюджет в этом году.</summary></entry>
+<entry><title>Фиксированные взносы на 2027 год: CNAS растёт, медицинский взнос прежний</title><id>https://automatizari1c.github.io/ru/noutati/contributii-fixe-2027/</id><link href="https://automatizari1c.github.io/ru/noutati/contributii-fixe-2027/"/><updated>2026-12-29T08:00:00+02:00</updated><summary>Бюджет социального страхования и медицинские фонды на 2027 год опубликованы 28 декабря в Monitorul Oficial.</summary></entry>
+<entry><title>С 1 января 2027 года меняется IPC21</title><id>https://automatizari1c.github.io/ru/noutati/ipc21-ordin-173-2027/</id><link href="https://automatizari1c.github.io/ru/noutati/ipc21-ordin-173-2027/"/><updated>2026-12-28T08:00:00+02:00</updated><summary>Приказ Министерства финансов № 173 от 21.12.2026 опубликован 24 декабря. Отчёт в 1С нужно адаптировать до декларации за январь.</summary></entry>
+</feed>
