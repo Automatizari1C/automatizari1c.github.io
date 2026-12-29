@@ -407,3 +407,17 @@ aside .tag{position:sticky;top:100px;background:#fff;border-radius:var(--radius)
 @media(max-width:760px){.st{grid-template-columns:minmax(0,1fr);gap:18px}.stiri{padding-bottom:56px}}
 .nav a{white-space:nowrap}
 @media(max-width:1240px){.nav{gap:0}.nav a{padding:10px 9px;font-size:14px}}
+/* calculatorul de salariu */
+.sal form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:26px}
+.sal label{display:grid;gap:7px;font-size:14px;color:var(--ink2)}
+.sal input,.sal select{width:100%;height:52px;padding:0 14px;font:600 17px/1 Onest,sans-serif;color:var(--ink);background-color:#fff;border:0;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.sal input:focus-visible,.sal select:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--stamp)}
+.sal input[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--debit)}
+.sal table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sal th,.sal td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+.sal th:first-child{text-align:left;padding-left:0;white-space:normal;font-weight:400;color:var(--ink2)}
+.sal thead th{font-weight:600;font-size:14px;color:var(--ink)}
+.sal .tot th,.sal .tot td{font-weight:700;color:var(--ink);background:var(--bar)}.sal .tot th:first-child{padding-left:10px}
+.cols .sal p.nota,.cols .sal p.rau{margin-top:16px;font-size:15px}.cols .sal p.rau{margin:0 0 16px;color:var(--debit)}
+@media(max-width:640px){.sal form{gap:12px}.sal table{font-size:14px}.sal th,.sal td{padding:11px 3px}.sal .tot th:first-child{padding-left:6px}}
+@media(max-width:980px){.cols.ci aside{order:1}}
