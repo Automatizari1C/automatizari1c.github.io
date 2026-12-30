@@ -16,17 +16,20 @@ const onScroll = () => {
   const y = scrollY, h = document.body.scrollHeight - innerHeight;
   hd.classList.toggle('sc', y > 20);
   prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
-  mbar.classList.toggle('on', y > innerHeight * .8 && y < h - 400);
+  mbar.classList.toggle('on', y > innerHeight * .8 && !laContact);
 };
+let laContact = false; // lângă formular bara de jos ar acoperi câmpurile
+new IntersectionObserver(es => { laContact = es[0].isIntersecting || es[0].boundingClientRect.top < 0; onScroll() }).observe($('#contact'));
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 const burger = $('#burger');
-const closeMenu = () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', 'false') };
-burger.addEventListener('click', () => {
-  const o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o);
-});
+// cât meniul e deschis, restul paginii nu primește focus
+const setMenu = o => { document.body.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); $$('main,footer,#mbar').forEach(x => x.inert = o) };
+const closeMenu = () => setMenu(false);
+burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+matchMedia('(min-width: 1061px)').addEventListener('change', closeMenu);
 $$('#mnu a').forEach(a => a.addEventListener('click', closeMenu));
-addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu() });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { closeMenu(); burger.focus() } });
 
 // secțiunea curentă în meniu
 const navLinks = $$('.nav a');
@@ -55,12 +58,14 @@ const tweenNum = (el, from, to) => {
 const calc = () => {
   const s = +sal.value, p = +shr.value / 100;
   [sal, shr].forEach(r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'));
-  $('#salo').textContent = fmt(s); $('#shro').textContent = shr.value + '%';
+  $('#salo').textContent = fmt(s); $('#shro').textContent = shr.value + '%'; shr.setAttribute('aria-valuetext', shr.value + '%');
   const n = { m: s * p, y: s * p * 12, h: 160 * p };
   tweenNum($('#ry'), shown.y, n.y); tweenNum($('#rm'), shown.m, n.m); tweenNum($('#rh'), shown.h, n.h);
   shown = n;
 };
-[sal, shr].forEach(r => r.addEventListener('input', calc));
+// cititorul de ecran află rezultatul o singură dată, după ce cursorul s-a oprit
+let spune; const anunta = () => { clearTimeout(spune); spune = setTimeout(() => { $('#calcs').textContent = isRu() ? `${fmt(shown.y)} лей в год, ${fmt(shown.m)} лей в месяц, ${fmt(shown.h)} ч в месяц` : `${fmt(shown.y)} lei pe an, ${fmt(shown.m)} lei pe lună, ${fmt(shown.h)} ${shown.h % 100 < 20 ? '' : 'de '}ore pe lună` }, 700) };
+[sal, shr].forEach(r => r.addEventListener('input', () => { calc(); anunta() }));
 
 /* ---------- întrebări ---------- */
 $$('.q button').forEach(b => b.addEventListener('click', () => {
@@ -79,6 +84,7 @@ const check = () => {
   const e = f.email, m = f.mesaj;
   e.parentElement.classList.toggle('bad', !okEmail(e.value));
   m.parentElement.classList.toggle('bad', m.value.trim().length < 3);
+  [e, m].forEach(x => x.setAttribute('aria-invalid', x.parentElement.classList.contains('bad')));
   return okEmail(e.value) && m.value.trim().length >= 3;
 };
 [f.email, f.mesaj].forEach(x => x.addEventListener('input', () => { if (x.parentElement.classList.contains('bad')) check() }));
@@ -93,11 +99,11 @@ f.addEventListener('submit', async e => {
       body: JSON.stringify({ access_key: '354663d2-324e-46b1-b1c2-480ac1022d91', subject: 'Mesaj nou de pe site — Automatizări 1C', from_name: 'Site Automatizări 1C', name: f.nume.value.trim() || '(fără nume)', email: f.email.value.trim(), message: f.mesaj.value.trim(), limba: isRu() ? 'ru' : 'ro' }) });
     const j = await r.json().catch(() => ({}));
     if (!(r.ok && j.success)) throw 0;
-    f.reset(); fs.textContent = ''; f.classList.add('ok'); $('.done', f).setAttribute('aria-hidden', 'false'); $('#again').focus();
+    f.reset(); fs.textContent = ''; f.classList.add('ok'); $('.done', f).inert = false; $('#again').focus();
   } catch (_) { fs.className = 'fs err'; fs.textContent = t('err') }
   clearTimeout(to); btn.disabled = false; f.classList.remove('busy');
 });
-$('#again').addEventListener('click', () => { f.classList.remove('ok'); $('.done', f).setAttribute('aria-hidden', 'true'); f.nume.focus() });
+$('#again').addEventListener('click', () => { f.classList.remove('ok'); $('.done', f).inert = true; f.nume.focus() });
 
 /* ---------- scena din hero: hârtia → 1C → ștampila ---------- */
 const D = [['01.12', 'Lumina Prim SRL', '18 400,00'], ['01.12', 'Agro-Nord SA', '-6 250,50'], ['02.12', 'Comision bancar', '-35,00'], ['03.12', 'Vinaria Codru SRL', '42 000,00'],
@@ -112,7 +118,7 @@ const reset = () => { $$('.row', rows).forEach(r => r.remove()); empty.style.opa
 const finalState = () => { reset(); empty.style.opacity = 0; D.slice(0, 9).forEach(d => rows.appendChild(build(d))); cnt.textContent = '214'; stamp.classList.add('on') };
 // poziția centrului unui element, relativ la scenă
 const at = (el, dx = 0, dy = 0) => { const s = scene.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left + r.width / 2 + dx, y: r.top - s.top + r.height / 2 + dy } };
-let tl = null, visible = false;
+let tl = null, visible = false, oprit = false;
 const demo = () => {
   if (tl) tl.kill();
   reset();
@@ -152,12 +158,21 @@ const demo = () => {
   D.slice(0, 9).forEach((d, i) => tl.call(() => { const r = build(d); r.classList.add('nw'); rows.prepend(r) }, null, tRows + i * .25));
   // 7. ștampila, apoi pauză și se reia
   tl.call(() => stamp.classList.add('on'), null, tRows + 2.5).to({}, { duration: 3.2 });
-  if (!visible) tl.pause();
+  if (!visible || oprit) tl.pause();
 };
 new IntersectionObserver(es => {
   visible = es[0].isIntersecting;
-  if (!tl) { if (visible) demo() } else visible ? tl.resume() : tl.pause();
+  if (!tl) { if (visible) demo() } else visible && !oprit ? tl.resume() : tl.pause();
 }, { threshold: .25 }).observe(scene);
+// mișcarea care ține mai mult de 5 secunde trebuie să poată fi oprită
+const stop = $('#stop');
+if (!RM) {
+  stop.hidden = false;
+  stop.addEventListener('click', () => {
+    oprit = !oprit; stop.textContent = oprit ? stop.dataset.porneste : stop.dataset.stop; $('.tape').classList.toggle('stop', oprit);
+    if (tl) oprit ? tl.pause() : tl.resume();
+  });
+}
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (tl) demo() }, 300) });
 
 /* ---------- GSAP: intrare, scroll ---------- */

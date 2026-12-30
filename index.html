@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261230a">
+<link rel="stylesheet" href="/assets/site.css?v=20261230b">
 <script>document.documentElement.classList.add('js');(function(){try{var p=localStorage.getItem('lang');if(!p&&(navigator.language||'').indexOf('ru')===0&&document.documentElement.lang==='ro'){localStorage.setItem('lang','ru');location.replace('/ru/'+location.hash)}}catch(e){}})();</script>
 </head>
 <body>
@@ -48,7 +48,7 @@
 
 <header class="hd" id="hd">
   <div class="w">
-    <a class="logo" href="#top" aria-label="Automatizări 1C Moldova"><i>1C</i><span>Automatizări 1C</span></a>
+    <a class="logo" href="#top"><i aria-hidden="true">1C</i><span>Automatizări 1C</span></a>
     <nav class="nav" aria-label="Meniu">
       <a href="#servicii"><span>Servicii</span></a>
       <a href="#calcul"><span>Calculator</span></a>
@@ -94,7 +94,8 @@
       </ul>
     </div>
 
-    <div class="scene" id="scene" role="img" aria-label="Animație: extrasul bancar intră automat în 1C">
+    <div class="scene" id="scene">
+      <p class="sr">Animație: extrasul bancar intră automat în 1C</p>
       <div class="paper" id="paper" aria-hidden="true">
         <div class="feed" id="feed"></div>
       </div>
@@ -111,7 +112,7 @@
         
         <text x="100" y="122" text-anchor="middle" font-family="Onest,sans-serif" font-weight="700" font-size="15" fill="currentColor">214 / 214</text>
       </svg>
-      <p class="cap"><span>Exemplu ilustrativ, date inventate.</span></p>
+      <p class="cap"><span>Exemplu ilustrativ, date inventate.</span> <button type="button" id="stop" data-stop="Opriți animația" data-porneste="Porniți animația" hidden>Opriți animația</button></p>
     </div>
   </div>
 </section>
@@ -185,16 +186,17 @@
       <p class="mut" style="margin:20px 0 40px;font-size:18px;max-width:30em"><span>Mutați cursoarele după firma dumneavoastră: salariul operatorului și ce parte din timp merge pe introducerea manuală.</span></p>
       <div class="ctl">
         <div class="rng">
-          <label for="sal"><span>Salariul operatorului, lei pe lună</span><output id="salo" for="sal">12 000</output></label>
+          <div class="lb"><label for="sal"><span>Salariul operatorului, lei pe lună</span></label><output id="salo" for="sal">12 000</output></div>
           <input type="range" id="sal" min="5000" max="30000" step="500" value="12000">
         </div>
         <div class="rng">
-          <label for="shr"><span>Timp pe introducere manuală</span><output id="shro" for="shr">40%</output></label>
+          <div class="lb"><label for="shr"><span>Timp pe introducere manuală</span></label><output id="shro" for="shr">40%</output></div>
           <input type="range" id="shr" min="10" max="70" step="5" value="40">
         </div>
       </div>
     </div>
-    <div class="res rv" aria-live="polite">
+    <p class="sr" role="status" id="calcs"></p>
+    <div class="res rv">
       <div class="big"><span id="ry">57 600</span> <small>lei</small></div>
       <p class="lbl"><span>pe an plătiți doar pentru tastat</span></p>
       <dl>
@@ -245,17 +247,17 @@
 </section>
 
 <!-- noutati -->
-<section class="sec" id="noutati" style="padding-top:40px"><div class="w"><div class="sh"><h2><span>Noutăți</span></h2><p><span>Legi, formulare și termene care schimbă munca în 1C. La fiecare spunem dacă trebuie modificat ceva în program.</span></p></div><div class="stiri tr"><article class="st"><a href="/noutati/plati-buget-2027-ordin-184/"><img src="/noutati/img/plati-buget-2027-ordin-184.jpg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><span class="ins n">Noutate</span><time datetime="2026-12-30">30 decembrie 2026</time></p><h3><a href="/noutati/plati-buget-2027-ordin-184/">Plățile la buget în 2027: coduri ECO noi și reguli la destinația plății</a></h3><p>Ordinul ministrului finanțelor nr. 184 din 28.12.2026 a fost publicat pe 30 decembrie. Verificați șabloanele ordinelor de plată înainte de prima plată din 2027.</p></div></article><article class="st"><a href="/noutati/tva-bauturi-horeca-2027/"><img src="/noutati/img/tva-bauturi-horeca-2027.jpg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><span class="ins n">Noutate</span><time datetime="2026-12-30">30 decembrie 2026</time></p><h3><a href="/noutati/tva-bauturi-horeca-2027/">TVA în HoReCa: 12% la băuturile nealcoolice și 20% la alcool, votat de Parlament</a></h3><p>Parlamentul a votat legea în lectura a doua pe 29 decembrie. Până pe 30 decembrie nu am găsit-o în Monitorul Oficial, deci așteptați publicarea.</p></div></article><article class="st"><a href="/noutati/plata-la-eliberare-5-zile/"><img src="/noutati/img/plata-la-eliberare-5-zile.jpg" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><span class="ins n">Noutate</span><time datetime="2026-12-29">29 decembrie 2026</time></p><h3><a href="/noutati/plata-la-eliberare-5-zile/">Codul muncii: la eliberare, banii se plătesc în cel mult 5 zile lucrătoare</a></h3><p>Legea nr. 313 din 23.12.2026 a fost publicată pe 28 decembrie. Până acum, cine lucra în ziua eliberării trebuia plătit chiar în acea zi.</p></div></article></div><p class="tt"><a class="btn o" href="/noutati/"><span>Toate noutățile</span></a></p></div></section>
+<section class="sec" id="noutati" style="padding-top:40px"><div class="w"><div class="sh"><h2><span>Noutăți</span></h2><p><span>Legi, formulare și termene care schimbă munca în 1C. La fiecare spunem dacă trebuie modificat ceva în program.</span></p></div><div class="stiri tr"><article class="st"><a href="/noutati/plati-buget-2027-ordin-184/" tabindex="-1" aria-hidden="true"><img src="/noutati/img/plati-buget-2027-ordin-184.jpg" srcset="/noutati/img/plati-buget-2027-ordin-184-800.jpg 800w, /noutati/img/plati-buget-2027-ordin-184.jpg 1200w" sizes="(max-width:980px) calc(100vw - 36px), 380px" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><span class="ins n">Noutate</span><time datetime="2026-12-30">30 decembrie 2026</time></p><h3><a href="/noutati/plati-buget-2027-ordin-184/">Plățile la buget în 2027: coduri ECO noi și reguli la destinația plății</a></h3><p>Ordinul ministrului finanțelor nr. 184 din 28.12.2026 a fost publicat pe 30 decembrie. Verificați șabloanele ordinelor de plată înainte de prima plată din 2027.</p></div></article><article class="st"><a href="/noutati/tva-bauturi-horeca-2027/" tabindex="-1" aria-hidden="true"><img src="/noutati/img/tva-bauturi-horeca-2027.jpg" srcset="/noutati/img/tva-bauturi-horeca-2027-800.jpg 800w, /noutati/img/tva-bauturi-horeca-2027.jpg 1200w" sizes="(max-width:980px) calc(100vw - 36px), 380px" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><span class="ins n">Noutate</span><time datetime="2026-12-30">30 decembrie 2026</time></p><h3><a href="/noutati/tva-bauturi-horeca-2027/">TVA în HoReCa: 12% la băuturile nealcoolice și 20% la alcool, votat de Parlament</a></h3><p>Parlamentul a votat legea în lectura a doua pe 29 decembrie. Până pe 30 decembrie nu am găsit-o în Monitorul Oficial, deci așteptați publicarea.</p></div></article><article class="st"><a href="/noutati/plata-la-eliberare-5-zile/" tabindex="-1" aria-hidden="true"><img src="/noutati/img/plata-la-eliberare-5-zile.jpg" srcset="/noutati/img/plata-la-eliberare-5-zile-800.jpg 800w, /noutati/img/plata-la-eliberare-5-zile.jpg 1200w" sizes="(max-width:980px) calc(100vw - 36px), 380px" width="1200" height="630" alt="" loading="lazy"></a><div><p class="meta"><span class="ins n">Noutate</span><time datetime="2026-12-29">29 decembrie 2026</time></p><h3><a href="/noutati/plata-la-eliberare-5-zile/">Codul muncii: la eliberare, banii se plătesc în cel mult 5 zile lucrătoare</a></h3><p>Legea nr. 313 din 23.12.2026 a fost publicată pe 28 decembrie. Până acum, cine lucra în ziua eliberării trebuia plătit chiar în acea zi.</p></div></article></div><p class="tt"><a class="btn o" href="/noutati/"><span>Toate noutățile</span></a></p></div></section>
 <!-- /noutati -->
 <section class="sec" id="intrebari" style="padding-top:40px">
   <div class="w faq">
     <div class="rv"><h2><span>Întrebări frecvente</span></h2></div>
     <div class="qa rv" id="qa">
-      <div class="q"><button type="button" aria-expanded="false"><span><span>Cât costă?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span>Prețurile orientative sunt în lista de mai sus. Prețul fix pentru lucrarea dumneavoastră îl stabilim după ce văd fișierul-exemplu, iar analiza e gratuită.</span></p></div></div>
-      <div class="q"><button type="button" aria-expanded="false"><span><span>Lucrați la distanță?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span>Da, prin AnyDesk sau TeamViewer, în toată Moldova. Conexiunea o porniți și o opriți dumneavoastră, iar înainte de orice modificare se face copia de rezervă.</span></p></div></div>
-      <div class="q"><button type="button" aria-expanded="false"><span><span>Ce se întâmplă la actualizarea 1C?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span>Butoanele de import se adaugă în configurația dumneavoastră, iar eu vă dau lista exactă a ce s-a schimbat; datele din bază nu se ating. La o actualizare de la furnizor, butoanele trebuie verificate și, la nevoie, puse din nou, așa că scrieți-mi înainte de actualizare.</span></p></div></div>
-      <div class="q"><button type="button" aria-expanded="false"><span><span>Merge pentru mai multe firme?</span></span><i aria-hidden="true"></i></button><div class="a"><p><span>Da. Dacă țineți contabilitatea la mai multe firme, aceeași soluție se instalează la fiecare, cu reglajele firmei respective. Prima firmă are prețul din listă, fiecare firmă în plus costă 1 000 lei.</span></p></div></div>
-      <div class="q"><button type="button" aria-expanded="false"><span><span>Am altă configurație decât cea standard</span></span><i aria-hidden="true"></i></button><div class="a"><p><span>Analizez configurația (de exemplu Бухгалтерия 3.0 sau soluțiile partenerilor 1C) și vă spun ce se poate face și la ce preț, înainte să începem.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false" aria-controls="r1"><span><span>Cât costă?</span></span><i aria-hidden="true"></i></button><div class="a" id="r1"><p><span>Prețurile orientative sunt în lista de mai sus. Prețul fix pentru lucrarea dumneavoastră îl stabilim după ce văd fișierul-exemplu, iar analiza e gratuită.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false" aria-controls="r2"><span><span>Lucrați la distanță?</span></span><i aria-hidden="true"></i></button><div class="a" id="r2"><p><span>Da, prin AnyDesk sau TeamViewer, în toată Moldova. Conexiunea o porniți și o opriți dumneavoastră, iar înainte de orice modificare se face copia de rezervă.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false" aria-controls="r3"><span><span>Ce se întâmplă la actualizarea 1C?</span></span><i aria-hidden="true"></i></button><div class="a" id="r3"><p><span>Butoanele de import se adaugă în configurația dumneavoastră, iar eu vă dau lista exactă a ce s-a schimbat; datele din bază nu se ating. La o actualizare de la furnizor, butoanele trebuie verificate și, la nevoie, puse din nou, așa că scrieți-mi înainte de actualizare.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false" aria-controls="r4"><span><span>Merge pentru mai multe firme?</span></span><i aria-hidden="true"></i></button><div class="a" id="r4"><p><span>Da. Dacă țineți contabilitatea la mai multe firme, aceeași soluție se instalează la fiecare, cu reglajele firmei respective. Prima firmă are prețul din listă, fiecare firmă în plus costă 1 000 lei.</span></p></div></div>
+      <div class="q"><button type="button" aria-expanded="false" aria-controls="r5"><span><span>Am altă configurație decât cea standard</span></span><i aria-hidden="true"></i></button><div class="a" id="r5"><p><span>Analizez configurația (de exemplu Бухгалтерия 3.0 sau soluțiile partenerilor 1C) și vă spun ce se poate face și la ce preț, înainte să începem.</span></p></div></div>
     </div>
   </div>
 </section>
@@ -273,12 +275,12 @@
     </div>
     <form class="fm rv" id="ff" novalidate>
       <div class="fld"><input id="f-n" name="nume" autocomplete="name" maxlength="120" placeholder=" "><label for="f-n"><span>Numele sau firma</span></label></div>
-      <div class="fld"><input id="f-e" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="160" placeholder=" "><label for="f-e">Email *</label><p class="er"><span>Scrieți o adresă de email corectă.</span></p></div>
-      <div class="fld"><textarea id="f-m" name="mesaj" required rows="4" maxlength="3000" placeholder=" "></textarea><label for="f-m"><span>Ce faceți acum manual? *</span></label><p class="er"><span>Scrieți câteva cuvinte despre ce vreți să automatizați.</span></p></div>
+      <div class="fld"><input id="f-e" name="email" type="email" required spellcheck="false" aria-describedby="e-e" autocomplete="email" inputmode="email" maxlength="160" placeholder=" "><label for="f-e">Email *</label><p class="er" id="e-e"><span>Scrieți o adresă de email corectă.</span></p></div>
+      <div class="fld"><textarea id="f-m" name="mesaj" required aria-describedby="e-m" rows="4" maxlength="3000" placeholder=" "></textarea><label for="f-m"><span>Ce faceți acum manual? *</span></label><p class="er" id="e-m"><span>Scrieți câteva cuvinte despre ce vreți să automatizați.</span></p></div>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn s" type="submit"><span class="sp" aria-hidden="true"></span><span>Trimite mesajul</span></button>
       <p class="fs" id="fs" role="status"></p>
-      <div class="done" aria-hidden="true">
+      <div class="done" inert>
         <svg class="stamp" viewBox="0 0 200 200"><use href="#i-stamp"/><text x="100" y="108" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="18" fill="currentColor">TRIMIS</text></svg>
         <b><span>Mulțumesc, mesajul a ajuns.</span></b>
         <p class="mut" style="color:var(--ink2)"><span>Vă răspund astăzi pe email.</span></p>
@@ -289,12 +291,12 @@
 </section>
 </main>
 
-<footer><div class="w"><nav class="fnav" aria-label="Servicii"><a href="/import-extras-maib-1c/">Import extras MAIB în 1C</a><a href="/import-extras-victoriabank-micb-1c/">Extrase de la alte bănci</a><a href="/import-e-factura-1c/">Import e-Factura în 1C</a><a href="/ials21-1c/">IALS21 din 1C</a><a href="/ipc21-1c/">IPC21 din 1C</a><a href="/verificare-baza-1c/">Verificarea bazei 1C</a><a href="/scutiri-2027-1c/">Scutiri 2027 în 1C</a><a href="/curs-bnm-1c/">Cursul BNM în 1C</a><a href="/calculator-salariu-2027/">Calculator salariu 2027</a></nav><p class="seo"><span>Programator 1C în Chișinău și în toată Moldova: automatizări în 1C:Contabilitate pentru Moldova, import extrase bancare MAIB, Victoriabank, MICB și OTP, import facturi din e-Factura, încasări din FiscalCloud, rapoarte SFS din 1C (IALS21), importuri din Excel, suport și programare 1C la comandă pentru contabili și firme.</span></p><span>© 2026 Automatizări 1C Moldova · Chișinău</span><a href="#top"><span>Înapoi sus</span></a></div></footer>
+<footer><div class="w"><nav class="fnav" aria-label="Servicii"><a href="/import-extras-maib-1c/">Import extras MAIB în 1C</a><a href="/import-extras-victoriabank-micb-1c/">Extrase de la alte bănci</a><a href="/import-e-factura-1c/">Import e-Factura în 1C</a><a href="/ials21-1c/">IALS21 din 1C</a><a href="/ipc21-1c/">IPC21 din 1C</a><a href="/verificare-baza-1c/">Verificarea bazei 1C</a><a href="/scutiri-2027-1c/">Scutiri 2027 în 1C</a><a href="/curs-bnm-1c/">Cursul BNM în 1C</a><a href="/calculator-salariu-2027/">Calculator salariu 2027</a></nav><p class="seo"><span>Programator 1C în Chișinău și în toată Moldova: automatizări în 1C:Contabilitate pentru Moldova, import extrase bancare MAIB, Victoriabank, MICB și OTP, import facturi din e-Factura, încasări din FiscalCloud, rapoarte SFS din 1C (IALS21), importuri din Excel, suport și programare 1C la comandă pentru contabili și firme.</span></p><span>© 2026 Automatizări 1C Moldova · Chișinău</span><nav class="fl" aria-label="Contact"><a href="/noutati/">Noutăți</a><a href="mailto:automatizari1cmd@gmail.com">automatizari1cmd@gmail.com</a><a href="https://www.facebook.com/Automatizari1C/" target="_blank" rel="noopener">Mesaj pe Facebook</a><a href="#top">Înapoi sus</a></nav></div></footer>
 
-<div class="mbar" id="mbar"><a class="btn s" href="#contact"><span>Scrieți-mi</span></a><a class="btn" href="#preturi"><span>Prețuri</span></a></div>
+<nav class="mbar" id="mbar" aria-label="Acțiuni rapide"><a class="btn s" href="#contact"><span>Scrieți-mi</span></a><a class="btn" href="#preturi"><span>Prețuri</span></a></nav>
 
 <script src="/vendor/gsap.min.js?v=3151" defer></script>
 <script src="/vendor/ScrollTrigger.min.js?v=3151" defer></script>
-<script src="/assets/site.js?v=20261223" defer></script>
+<script src="/assets/site.js?v=20261230b" defer></script>
 </body>
 </html>

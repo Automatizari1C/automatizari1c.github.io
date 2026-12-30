@@ -5,7 +5,7 @@
 import datetime, html.parser, json, pathlib, re, sys, urllib.parse, urllib.request, xml.dom.minidom
 S, B = pathlib.Path(__file__).resolve().parents[1], 'https://automatizari1c.github.io'
 class P(html.parser.HTMLParser):
-    def __init__(s): super().__init__(); s.l, s.id, s.t, s.d, s.h1, s.ld, s.in_t, s.in_ld, s.alt = [], set(), '', '', 0, [], 0, 0, []
+    def __init__(s): super().__init__(); s.l, s.id, s.t, s.d, s.h1, s.ld, s.in_t, s.in_ld, s.alt, s.a, s.gol = [], set(), '', '', 0, [], 0, 0, [], None, []
     def handle_starttag(s, t, a):
         a = dict(a); s.id.add(a.get('id'))
         for k in ('href', 'src', 'poster'):
@@ -15,9 +15,16 @@ class P(html.parser.HTMLParser):
         if t == 'img' and 'alt' not in a: s.alt.append(a.get('src'))
         if t == 'meta' and a.get('name') == 'description': s.d = a.get('content', '')
         if t == 'meta' and a.get('property') == 'og:image': s.l.append(a['content'])
+        if t in ('a', 'button') and a.get('aria-hidden') != 'true': s.a = [t, a.get('href') or a.get('id'), a.get('aria-label') or '']
+        if t == 'img' and s.a: s.a[2] += a.get('alt') or ''
         s.h1 += t == 'h1'; s.in_t = t == 'title' and not s.t; s.in_ld = t == 'script' and a.get('type') == 'application/ld+json'
-    def handle_endtag(s, t): s.in_t = s.in_ld = 0
+    def handle_endtag(s, t):
+        s.in_t = s.in_ld = 0
+        if s.a and t == s.a[0]:
+            if not s.a[2].strip(): s.gol.append(s.a[1])
+            s.a = None
     def handle_data(s, d):
+        if s.a: s.a[2] += d
         if s.in_t: s.t += d
         if s.in_ld: s.ld.append(d)
 def cale(u):
@@ -44,6 +51,7 @@ def verifica():
         if p.h1 != 1: e(f'{p.h1} titluri h1')
         if not p.t or not p.d: e('lipsește titlul sau descrierea')
         if p.alt: e('imagine fără alt: ' + str(p.alt[0]))
+        if p.gol: e('link sau buton fără nume: ' + str(p.gol[0]))
         if p.t in titluri: e('același titlu ca ' + titluri[p.t])
         titluri[p.t] = n
     m = (S/'sitemap.xml').read_text('utf-8'); xml.dom.minidom.parseString(m)
