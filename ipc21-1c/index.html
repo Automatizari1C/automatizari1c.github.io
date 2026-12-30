@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IPC21 din 1C: verificare înainte de trimitere și pregătire pentru 2027 | Automatizări 1C Moldova</title>
+<title>IPC21 din 1C: verificare înainte de trimitere și pregătire pentru 2027</title>
 <meta name="description" content="1C verifică declarația IPC21 înainte de trimitere: IDNP, categorii, perioade, sume, rândurile pe tarife. De la ianuarie 2027 codul CPAS nu se mai completează. De la 1 500 lei.">
 <meta name="theme-color" content="#0F2A23">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ro" href="https://automatizari1c.github.io/ipc21-1c/">
 <link rel="alternate" hreflang="ru" href="https://automatizari1c.github.io/ru/ipc21-1c/">
 <link rel="alternate" hreflang="x-default" href="https://automatizari1c.github.io/ipc21-1c/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://automatizari1c.github.io/ipc21-1c/">
+<meta property="og:site_name" content="Automatizări 1C Moldova"><meta property="og:type" content="article"><meta property="og:url" content="https://automatizari1c.github.io/ipc21-1c/">
 <meta property="og:title" content="IPC21 din 1C: verificare înainte de trimitere și pregătire pentru 2027"><meta property="og:description" content="1C verifică declarația IPC21 înainte de trimitere: IDNP, categorii, perioade, sume, rândurile pe tarife. De la ianuarie 2027 codul CPAS nu se mai completează. De la 1 500 lei.">
 <meta property="og:image" content="https://automatizari1c.github.io/og-ipc21.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261229d">
+<link rel="stylesheet" href="/assets/site.css?v=20261230a">
 </head>
 <body>
 <a class="sr" href="#main">Sari la conținut</a>
@@ -64,6 +64,7 @@
 <section><h2>Unde greșește raportul din 1C</h2><p>În configurația Contabilitate pentru Moldova 1.1 am găsit locuri în care raportul IPC21 pune greșit datele în fișierul XML: la firmele agricole rândul 1.4 pleacă gol, iar declarația de corectare pleacă marcată ca primară.</p><p>Dacă aveți una dintre aceste situații, se corectează odată cu verificarea.</p></section>
 <section><h2>Ce se schimbă din ianuarie 2027</h2><p>Formularul IPC21 se schimbă de la 1 ianuarie 2027. Ordinul Ministerului Finanțelor nr. 173 din 21 decembrie 2026 este publicat în <a href="https://monitorul.gov.md/ro/monitor/3406" rel="noopener" target="_blank">Monitorul Oficial nr. 667-670 din 24 decembrie 2026</a>. O prezentare pe scurt este în <a href="https://monitorul.fisc.md/ipc21-se-ajusteaza/" rel="noopener" target="_blank">Monitorul Fiscal</a>.</p><p><b>CPAS</b> nu se mai completează pentru perioadele din 2027, iar persoana se identifică după IDNP. <b>Dividendele</b> din profitul obținut din 2027 au coduri noi, 42¹ pentru rezidenți și 54¹ pentru nerezidenți; cele din profitul anilor anteriori rămân la 42 și 54. <b>Zilierii</b> se arată pe rândul separat 1.7. <b>Tabelul 1.1</b> se extinde până în 2029.</p><p>Prima declarație după regulile noi este cea pentru ianuarie, cu termen 25 februarie 2027. Până atunci verificați în 1C dacă fiecare angajat are IDNP și țineți separat dividendele din profitul anului 2027. Raportul din 1C trebuie adaptat la formularul nou.</p></section>
 <section><h2>Cum procedăm</h2><ol><li><span>Îmi trimiteți un IPC21 deja acceptat de SFS, ca fișier XML. Numele și codurile personale le puteți înlocui.</span></li><li><span>Instalez modificarea la distanță, după copia de rezervă.</span></li><li><span>Generăm aceeași lună și comparăm fișierul nou cu cel acceptat.</span></li><li><span>Plătiți după ce declarația trece validarea pe portalul SFS.</span></li></ol></section>
+<section><h2>Noutăți pe această temă</h2><ul><li><span><a href="/noutati/ipc21-ordin-173-2027/">IPC21 se schimbă de la 1 ianuarie 2027</a></span></li></ul></section>
 <section><h2>Întrebări</h2><div class="dt"><details><summary>Verificarea garantează că SFS primește declarația?</summary><p>Nu. Prinde greșelile care se văd din datele firmei. Unele lucruri le verifică doar SFS, de exemplu dacă IDNP-ul există în Registrul populației.</p></details><details><summary>Trebuie să schimb ceva la CPAS?</summary><p>Pentru perioadele de până la 31 decembrie 2026 codul se completează ca înainte, inclusiv la declarațiile corectate. Pentru perioadele din ianuarie 2027 încoace rămâne gol.</p></details><details><summary>Corectează și salariile greșite?</summary><p>Nu. Vă arată rândul cu problema, iar corectarea se face în documentele de salarii.</p></details><details><summary>Aveți și raportul anual?</summary><p>Da, vedeți pagina despre <a href="/ials21-1c/">IALS21</a>.</p></details></div></section>
   </article>
   <aside><div class="tag"><dl><div><dt>Verificare și corectarea raportului</dt><dd>de la 1&nbsp;500&nbsp;lei</dd></div><div><dt>Fiecare firmă în plus</dt><dd>1&nbsp;000&nbsp;lei</dd></div><div><dt>Termenul lunar</dt><dd>25</dd></div></dl>

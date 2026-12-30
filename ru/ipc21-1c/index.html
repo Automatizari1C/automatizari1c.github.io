@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>IPC21 из 1С: проверка перед отправкой и подготовка к 2027 году | Automatizări 1C Moldova</title>
+<title>IPC21 из 1С: проверка перед отправкой и подготовка к 2027 году</title>
 <meta name="description" content="1С проверяет декларацию IPC21 перед отправкой: IDNP, категории, периоды, суммы, строки по тарифам. С января 2027 код CPAS больше не заполняется. От 1 500 лей.">
 <meta name="theme-color" content="#0F2A23">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ro" href="https://automatizari1c.github.io/ipc21-1c/">
 <link rel="alternate" hreflang="ru" href="https://automatizari1c.github.io/ru/ipc21-1c/">
 <link rel="alternate" hreflang="x-default" href="https://automatizari1c.github.io/ipc21-1c/">
-<meta property="og:type" content="article"><meta property="og:url" content="https://automatizari1c.github.io/ru/ipc21-1c/">
+<meta property="og:site_name" content="Automatizări 1C Moldova"><meta property="og:type" content="article"><meta property="og:url" content="https://automatizari1c.github.io/ru/ipc21-1c/">
 <meta property="og:title" content="IPC21 из 1С: проверка перед отправкой и подготовка к 2027 году"><meta property="og:description" content="1С проверяет декларацию IPC21 перед отправкой: IDNP, категории, периоды, суммы, строки по тарифам. С января 2027 код CPAS больше не заполняется. От 1 500 лей.">
 <meta property="og:image" content="https://automatizari1c.github.io/og-ipc21.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261229d">
+<link rel="stylesheet" href="/assets/site.css?v=20261230a">
 </head>
 <body>
 <a class="sr" href="#main">Перейти к содержанию</a>
@@ -64,6 +64,7 @@
 <section><h2>Где ошибается отчёт в 1С</h2><p>В конфигурации «Бухгалтерия для Молдовы» 1.1 я нашёл места, где отчёт IPC21 неверно записывает данные в файл XML: у сельскохозяйственных фирм строка 1.4 уходит пустой, а корректирующая декларация уходит с отметкой первичной.</p><p>Если это ваш случай, исправляется вместе с проверкой.</p></section>
 <section><h2>Что меняется с января 2027</h2><p>Форма IPC21 меняется с 1 января 2027 года. Приказ Министерства финансов № 173 от 21 декабря 2026 года опубликован в <a href="https://monitorul.gov.md/ro/monitor/3406" rel="noopener" target="_blank">Monitorul Oficial № 667-670 от 24 декабря 2026</a>. Краткий обзор на румынском есть в <a href="https://monitorul.fisc.md/ipc21-se-ajusteaza/" rel="noopener" target="_blank">Monitorul Fiscal</a>.</p><p><b>CPAS</b> за периоды с 2027 года больше не заполняется, человек определяется по IDNP. Для <b>дивидендов</b> из прибыли, полученной с 2027 года, есть новые коды: 42¹ для резидентов и 54¹ для нерезидентов; из прибыли прошлых лет остаются 42 и 54. <b>Подённые работники</b> (zilieri) указываются в отдельной строке 1.7. <b>Таблица 1.1</b> продлена до 2029 года.</p><p>Первая декларация по новым правилам — за январь, срок 25 февраля 2027. До этого проверьте в 1С, у всех ли сотрудников есть IDNP, и ведите дивиденды из прибыли 2027 года отдельно. Отчёт в 1С нужно адаптировать к новой форме.</p></section>
 <section><h2>Как это проходит</h2><ol><li><span>Присылаете IPC21, который ГНС уже приняла, в файле XML. Имена и персональные коды можно заменить.</span></li><li><span>Устанавливаю изменение удалённо, после резервной копии.</span></li><li><span>Формируем тот же месяц и сравниваем новый файл с принятым.</span></li><li><span>Платите после того, как декларация прошла проверку на портале ГНС.</span></li></ol></section>
+<section><h2>Новости по теме</h2><ul><li><span><a href="/ru/noutati/ipc21-ordin-173-2027/">С 1 января 2027 года меняется IPC21</a></span></li></ul></section>
 <section><h2>Вопросы</h2><div class="dt"><details><summary>Проверка гарантирует, что ГНС примет декларацию?</summary><p>Нет. Она находит ошибки, которые видны по данным фирмы. Кое-что проверяет только ГНС, например есть ли IDNP в Регистре населения.</p></details><details><summary>Нужно ли что-то менять с CPAS?</summary><p>За периоды до 31 декабря 2026 года код заполняется как раньше, в том числе в корректирующих декларациях. За периоды с января 2027 года поле остаётся пустым.</p></details><details><summary>Исправляет ли проверка ошибки в зарплате?</summary><p>Нет. Она показывает строку с ошибкой, а исправлять нужно в документах по зарплате.</p></details><details><summary>Есть ли годовой отчёт?</summary><p>Да, смотрите страницу про <a href="/ru/ials21-1c/">IALS21</a>.</p></details></div></section>
   </article>
   <aside><div class="tag"><dl><div><dt>Проверка и исправление отчёта</dt><dd>от 1&nbsp;500&nbsp;лей</dd></div><div><dt>Каждая следующая фирма</dt><dd>1&nbsp;000&nbsp;лей</dd></div><div><dt>Срок каждый месяц</dt><dd>25</dd></div></dl>
